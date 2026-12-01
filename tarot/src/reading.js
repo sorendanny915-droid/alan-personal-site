@@ -36,8 +36,8 @@ let busy = false;
 let previewRequest = 0;
 let restoreArtwork = null;
 
-function artPath(card) {
-  return './cards/' + String(card.id).padStart(2, '0') + '.webp';
+function artPath(card, size = 'hd') {
+  return `./cards/${size}/${String(card.id).padStart(2, '0')}.webp`;
 }
 
 function wait(milliseconds) {
@@ -45,7 +45,7 @@ function wait(milliseconds) {
 }
 
 async function prepareArtwork(card) {
-  const image = new Image(640, 960);
+  const image = new Image(1024, 1536);
   image.alt = '';
   image.src = artPath(card);
   try {
@@ -297,7 +297,7 @@ library.addEventListener('toggle', () => {
   if (!library.open || libraryGrid.childElementCount) return;
   libraryGrid.innerHTML = cards.map(card => `
     <button class="library-card" type="button" data-card="${card.id}" aria-label="放大查看${card.zh}" aria-haspopup="dialog">
-      <img src="${artPath(card)}" loading="lazy" width="640" height="960" alt="">
+      <img src="${artPath(card, 'thumb')}" loading="lazy" width="320" height="480" alt="">
       <span>${card.roman} · ${card.zh}</span>
     </button>
   `).join('');
