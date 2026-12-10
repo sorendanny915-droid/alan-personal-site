@@ -1,4 +1,5 @@
 import { skills, listening, reading, writing, speaking } from './content.js';
+import { setupPlacement } from './placement.js';
 
 // Standard IELTS A/G dates and registration deadlines from the BC 2027 Q1 notice.
 const exams = [
@@ -302,3 +303,4 @@ for (const button of skillButtons) {
 }
 
 renderWorkbench();
+setupPlacement({ read, save });

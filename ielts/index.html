@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#f5f5ed">
   <meta name="description" content="从 CET-4 起步备考雅思。查看青岛考点和 2027 年考期，练习听说读写，查找官方样题与剑桥真题。">
   <title>雅思备考助手 · Alan的魔术箱</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./app.js?v=2"></script>
 </head>
 <body>
   <header class="top wrap">
     <a class="home" href="../"><span aria-hidden="true">←</span> Alan的魔术箱</a>
     <nav aria-label="备考导航">
+      <a href="#placement">基础测试</a>
       <a href="#plan">备考计划</a>
       <a href="#practice">四科练习</a>
       <a href="#resources">真题资料</a>
@@ -23,8 +24,8 @@
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true"></span> CET-4 起步</p>
         <h1 id="title">雅思备考助手</h1>
-        <p>从四科小练习开始，找出薄弱项，再用真题做整套机考。</p>
-        <a class="button lime" href="#practice">开始练习 <span aria-hidden="true">↘</span></a>
+        <p>先测基础，按结果补词汇和薄弱项，再用真题做整套机考。</p>
+        <a class="button lime" id="placement-home" href="#placement">先做基础测试 <span aria-hidden="true">↘</span></a>
       </div>
       <article class="calendar" id="exams" aria-labelledby="exam-title">
         <div class="calendar-head">
@@ -40,13 +41,22 @@
       </article>
     </section>
 
+    <section class="section" id="placement" aria-labelledby="placement-title">
+      <div class="section-head">
+        <div><h2 id="placement-title">基础测试</h2><p>16 道原创题，约 8–10 分钟。测试结果用来安排复习重点。</p></div>
+      </div>
+      <div class="workbench" id="placement-panel">
+        <noscript>开启 JavaScript 后可作答并生成个人词表。</noscript>
+      </div>
+    </section>
+
     <section class="section" id="plan" aria-labelledby="plan-title">
       <div class="section-head">
-        <div><h2 id="plan-title">CET-4 起步计划</h2><p>先用官方样题做摸底。以下是可调整的 8 周安排，每周以 5 天、每天 45–60 分钟起步。</p></div>
+        <div><h2 id="plan-title">CET-4 起步计划</h2><p id="plan-focus">完成基础测试后，这里会显示你的复习重点。建议每周学 5 天，每天 45–60 分钟。</p></div>
         <div class="plan-progress"><label for="progress">阶段进度 <span id="progress-text">0 / 4</span></label><progress id="progress" max="4" value="0"></progress></div>
       </div>
       <div class="plan-grid">
-        <article class="plan-card"><p class="kicker">第 1 周</p><h3>四科摸底</h3><p>听读各做一组官方样题。写一篇 Task 2，录一段 Part 2。记下做题用时和最常见的错因。</p><label><input type="checkbox" data-plan="baseline"> 完成摸底</label></article>
+        <article class="plan-card"><p class="kicker">第 1 周</p><h3>四科摸底</h3><p>做完基础测试后补上写作和口语。写一篇 Task 2，录一段 Part 2，再用一组官方听读样题记录用时和错因。</p><label><input type="checkbox" data-plan="baseline"> 完成摸底</label></article>
         <article class="plan-card"><p class="kicker">第 2–3 周</p><h3>补词汇与表达</h3><p>听写数字、拼写和复数。阅读练定位与同义替换，写口从「观点＋解释＋例子」开始。</p><label><input type="checkbox" data-plan="foundations"> 完成基础练习</label></article>
         <article class="plan-card"><p class="kicker">第 4–6 周</p><h3>分科限时</h3><p>练四种听力场景，按报名类别练阅读与 Task 1。每周录两次口语，回听停顿和重复。</p><label><input type="checkbox" data-plan="timed"> 完成分科限时</label></article>
         <article class="plan-card"><p class="kicker">第 7–8 周</p><h3>整套机考复盘</h3><p>用同一类别的剑桥真题做两套。听读记正确题数，写口按官方评分标准自查，再复做错题。</p><label><input type="checkbox" data-plan="mock"> 完成整套模考</label></article>
@@ -117,6 +127,6 @@
       </div>
     </section>
   </main>
-  <footer class="wrap">雅思备考助手 · 计划进度和作文草稿保存在当前浏览器</footer>
+  <footer class="wrap">雅思备考助手 · 测试、词表、计划进度和作文草稿保存在当前浏览器</footer>
 </body>
 </html>
