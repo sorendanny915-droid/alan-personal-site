@@ -1,0 +1,2941 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BILL · 报告生成 · EASTCOAST CONCESSIONS LLC</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#eef2f6;font-family:"Segoe UI","PingFang SC","Noto Sans SC",sans-serif;color:#172033;overflow:hidden;font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+textarea{resize:vertical}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+.shell{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.hdr{background:#fff;border-bottom:1px solid #d8e0ea;padding:12px 18px;display:flex;align-items:center;gap:18px;box-shadow:0 1px 8px rgba(15,23,42,.06);z-index:20;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-icon{width:38px;height:38px;border-radius:8px;background:#1d4ed8;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:900}
+.brand-name{font-size:18px;font-weight:900;line-height:1.1}
+.brand-sub{font-size:11px;color:#64748b;line-height:1.2;margin-top:2px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.stat{padding:7px 12px;border-radius:8px;border:1px solid #dbe3ee;background:#f8fafc;min-width:94px;text-align:center}
+.stat strong{display:block;font-size:18px;line-height:1}
+.stat span{display:block;font-size:11px;color:#64748b;line-height:1.2;margin-top:3px}
+.actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:8px 12px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;transition:.15s;min-height:38px}
+.btn:hover{border-color:#94a3b8;box-shadow:0 3px 8px rgba(15,23,42,.07)}
+.btn span:last-child{font-size:10px;color:#64748b}
+.btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.btn.primary span:last-child,.btn.success span:last-child,.btn.warn span:last-child,.btn.danger span:last-child{color:rgba(255,255,255,.82)}
+.btn.success{background:#16a34a;color:#fff;border-color:#16a34a}
+.btn.warn{background:#d97706;color:#fff;border-color:#d97706}
+.btn.danger{background:#dc2626;color:#fff;border-color:#dc2626}
+.workspace{display:flex;flex:1;min-height:0}
+.sidebar{width:332px;min-width:332px;background:#fff;border-right:1px solid #d8e0ea;display:flex;flex-direction:column;min-height:0}
+.sb-search{padding:12px;border-bottom:1px solid #e2e8f0}
+.ipt{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;color:#0f172a;outline:none}
+.ipt:focus,.txt:focus,.sel:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.tabs{display:flex;gap:0;border-bottom:1px solid #e2e8f0;overflow:auto;background:#f8fafc}
+.tab{border:none;background:#fff;padding:10px 12px;border-bottom:3px solid transparent;min-width:84px;color:#64748b}
+.tab.on{color:#2563eb;border-bottom-color:#2563eb}
+.bi{display:flex;flex-direction:column;line-height:1.2}
+.bi .en{font-size:11px;color:#64748b}
+.order-list{flex:1;overflow:auto;padding:10px;background:#f3f6fa}
+.orow{background:#fff;border:1px solid #dbe3ee;border-radius:8px;padding:12px 14px 12px 18px;margin-bottom:8px;cursor:pointer;position:relative;transition:.15s}
+.orow:hover{box-shadow:0 5px 14px rgba(15,23,42,.06)}
+.orow.sel{border-color:#2563eb;background:#eff6ff}
+.orow-accent{position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0}
+.orow-num{font-family:"Consolas","Courier New",monospace;font-size:22px;font-weight:900;line-height:1}
+.orow-title{margin-top:4px;color:#334155;font-weight:700;line-height:1.35}
+.orow-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:4px 8px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:11px;color:#475569;line-height:1.25}
+.progress{height:5px;border-radius:999px;background:#e2e8f0;margin-top:10px;overflow:hidden}
+.progress > div{height:100%}
+.detail{flex:1;overflow:auto;background:#eef2f6;padding:18px;min-width:0}
+.empty{display:grid;place-items:center;height:100%;color:#94a3b8;text-align:center;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;max-width:1480px;margin:0 auto}
+.span-12{grid-column:span 12}
+.span-8{grid-column:span 8}
+.span-6{grid-column:span 6}
+.span-4{grid-column:span 4}
+.card{background:#fff;border:1px solid #dbe3ee;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.04);min-width:0}
+.card-h{padding:13px 16px;border-bottom:1px solid #edf1f6;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fbfcfe}
+.card-b{padding:16px}
+.card-title{font-weight:900;color:#0f172a}
+.card-title .en{font-size:11px;color:#64748b}
+.hero{display:flex;gap:18px;align-items:stretch}
+.hero-main{flex:1;min-width:0}
+.hero-num{font-family:"Consolas","Courier New",monospace;font-size:38px;font-weight:900;line-height:1}
+.hero-product{font-size:19px;font-weight:800;line-height:1.35;margin-top:8px;max-width:780px}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero-side{text-align:right;min-width:250px;border-left:1px solid #e2e8f0;padding-left:18px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.hero-days{font-size:48px;font-weight:900;line-height:1}
+.hero-pct{font-size:18px;font-weight:900;margin-top:10px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.report-info-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.info-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:11px}
+.info-item.full{grid-column:span 2}
+.report-info-grid .info-item.full{grid-column:span 4}
+.lbl{display:flex;flex-direction:column;font-size:11px;color:#64748b;line-height:1.2;margin-bottom:6px;font-weight:700}
+.sel,.txt{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;outline:none}
+.txt{min-height:92px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{border:1px solid #e2e8f0;border-radius:8px;padding:12px;background:#fff;min-height:112px}
+.step.done{background:#f0fdf4;border-color:#bbf7d0}
+.step-top{display:flex;gap:10px;align-items:center}
+.step-toggle{width:22px;height:22px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;font-weight:900;color:#fff}
+.step.done .step-toggle{background:#16a34a;border-color:#16a34a}
+.photo-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pthumb{width:46px;height:46px;border-radius:6px;object-fit:cover;border:1px solid #e2e8f0;cursor:pointer;background:#f8fafc}
+.add-mini{width:46px;height:46px;border-radius:6px;border:2px dashed #cbd5e1;background:#fff;color:#94a3b8;font-size:20px}
+.check-cat{font-size:11px;font-weight:900;color:#2563eb;margin:16px 0 8px}
+.check-cat:first-child{margin-top:0}
+.check{border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;padding:12px;margin-bottom:8px}
+.check-top{display:flex;gap:12px;align-items:flex-start}
+.check-name{flex:1;font-weight:700;line-height:1.35}
+.check-actions{display:flex;gap:6px}
+.check-btn{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 10px;font-size:11px}
+.check-btn.on.pass{background:#16a34a;border-color:#16a34a;color:#fff}
+.check-btn.on.recheck{background:#d97706;border-color:#d97706;color:#fff}
+.workflow-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.workflow-stat{border:1px solid #dbe3ee;background:#f8fafc;border-radius:8px;padding:10px 12px}
+.workflow-stat strong{display:block;font-size:20px;line-height:1;color:#172033}
+.workflow-stat span{display:block;font-size:11px;color:#64748b;margin-top:4px}
+.quick-actions{display:flex;gap:8px;flex-wrap:wrap}
+.photo-cat-list{display:grid;gap:10px}
+.photo-cat{border:1px solid #dbe3ee;background:#f8fafc;border-radius:8px;padding:12px}
+.photo-cat-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.photo-cat-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.checkline{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#475569;white-space:nowrap}
+.checkline input{width:15px;height:15px}
+.photo-cat-title{font-weight:900;color:#172033}
+.photo-cat-title span{display:block;font-size:11px;color:#64748b;font-weight:700}
+.mini-count{font-size:11px;border:1px solid #cbd5e1;border-radius:999px;padding:3px 8px;background:#fff;color:#475569;white-space:nowrap}
+.detail-thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,46px));gap:6px;align-items:center;max-width:100%}
+.detail-thumb{position:relative;width:46px;height:46px}
+.detail-thumb .pthumb{width:46px;height:46px}
+.detail-check{position:absolute;left:2px;top:2px;z-index:2;width:14px;height:14px;margin:0;accent-color:#2563eb}
+.photo-del{position:absolute;right:-5px;top:-5px;z-index:3;width:18px;height:18px;border-radius:999px;border:1px solid #fecaca;background:#dc2626;color:#fff;font-size:13px;line-height:15px;font-weight:900;padding:0}
+.detail-tabs{grid-column:span 12;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #d4ddea;border-radius:10px;padding:8px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.detail-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:8px;padding:9px 14px;font-weight:800;line-height:1.15}
+.detail-tab span{display:block;font-size:10px;color:#64748b;font-weight:700;margin-top:2px}
+.detail-tab.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.detail-tab.on span{color:rgba(255,255,255,.82)}
+.hide{display:none!important}
+.note-row{display:flex;gap:6px;align-items:flex-start}
+.timeline-item{display:flex;gap:12px;margin-bottom:14px}
+.timeline-dot{width:10px;height:10px;border-radius:999px;background:#2563eb;margin-top:8px;flex-shrink:0}
+.timeline-main{flex:1;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
+.timeline-date{font-size:11px;color:#64748b;margin-bottom:6px}
+.defect-toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.defect-list{display:grid;gap:10px}
+.defect-item{display:grid;grid-template-columns:22px 96px minmax(0,1fr) auto;gap:12px;padding:12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;align-items:start}
+.defect-check{width:16px;height:16px;margin-top:38px;accent-color:#2563eb}
+.defect-img{width:96px;height:96px;border-radius:6px;object-fit:cover;background:#e2e8f0;border:1px solid #cbd5e1;cursor:pointer}
+.defect-main{min-width:0}
+.defect-title{font-size:15px;font-weight:800;line-height:1.3}
+.defect-sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.defect-note{margin-top:8px;color:#475569;line-height:1.45}
+.defect-actions{display:flex;flex-direction:column;gap:6px}
+.thumb-grid{display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:#64748b}
+.small{font-size:12px}
+@media (max-width:1100px){
+  .span-6{grid-column:span 12}
+  .report-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-info-grid .info-item.full{grid-column:span 2}
+}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.58);display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.modal.show{display:flex}
+.modal-c{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-c.wide{max-width:1280px}
+.modal-h{padding:16px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center}
+.modal-b{padding:18px;overflow:auto}
+.modal-f{padding:16px 18px;border-top:1px solid #e2e8f0;background:#f8fafc;display:flex;justify-content:flex-end;gap:8px}
+.annotator{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:72vh}
+.annotator-left{padding:16px;background:#e2e8f0;display:grid;place-items:center}
+.annotator-stage{position:relative;display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(45deg,#f8fafc 25%,#e2e8f0 25%,#e2e8f0 50%,#f8fafc 50%,#f8fafc 75%,#e2e8f0 75%,#e2e8f0 100%);background-size:22px 22px;border-radius:12px;overflow:auto}
+.annotator-right{border-left:1px solid #e2e8f0;background:#fff;overflow:auto}
+.annotator-nav{display:flex;gap:8px;align-items:center;margin-right:auto;margin-left:18px}
+.annotator-count{font-size:12px;color:#64748b;border:1px solid #dbe3ee;background:#f8fafc;border-radius:999px;padding:6px 10px;white-space:nowrap}
+canvas{display:block;background:#fff;box-shadow:0 14px 28px rgba(15,23,42,.18);border-radius:8px;max-width:100%;max-height:70vh}
+.anno-list{display:grid;gap:8px;margin-top:12px}
+.anno-item{padding:10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+.report{display:none;padding:20px 0;background:#6b7280;color:#111827;font-family:Arial,"Noto Sans SC",sans-serif}
+.rep-page{
+  width:210mm;
+  height:297mm;
+  padding:13mm 14mm 12mm;
+  background:#fff;
+  box-sizing:border-box;
+  margin:0 auto 16px;
+  box-shadow:0 4px 20px rgba(0,0,0,.32);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  position:relative;
+  page-break-after:always;
+  break-after:page;
+}
+.rep-page:last-child{page-break-after:auto;break-after:auto}
+.rep-page:before{content:"";position:absolute;inset:8mm 8mm auto auto;width:48mm;height:48mm;background:radial-gradient(circle at 70% 30%,rgba(37,99,235,.14),transparent 38%),radial-gradient(circle at 30% 70%,rgba(22,163,74,.1),transparent 34%),linear-gradient(135deg,transparent 0 46%,rgba(249,115,22,.12) 46% 50%,transparent 50% 100%);border-radius:999px;pointer-events:none}
+.rep-page:after{content:"Factory Tracker Pro · Inspection Report";position:absolute;left:14mm;right:14mm;bottom:6mm;border-top:1px solid #d1d5db;padding-top:3mm;color:#6b7280;font-size:8.5px;letter-spacing:.2px;background:linear-gradient(90deg,#1d4ed8 0 10mm,#16a34a 10mm 18mm,#f97316 18mm 26mm,transparent 26mm) top left/100% 1.5px no-repeat}
+.rep-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #111827;padding-bottom:6px;margin-bottom:10px;flex-shrink:0;position:relative}
+.rep-h:before{content:"";width:8mm;height:8mm;border-radius:3px;background:linear-gradient(135deg,#1d4ed8 0 48%,#16a34a 48% 72%,#f97316 72%);box-shadow:0 2px 7px rgba(15,23,42,.16);flex-shrink:0}
+.rep-h > div:first-child{margin-right:auto}
+.rep-t{font-size:18px;font-weight:800;letter-spacing:.2px;color:#111827;text-transform:uppercase}
+.rep-st{font-size:10px;margin-top:3px;color:#4b5563;text-align:right;line-height:1.35}
+.rep-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px;flex-shrink:0}
+.rep-kpi{border:1px solid #cbd5e1;background:linear-gradient(180deg,#ffffff,#f8fafc);padding:7px 8px;min-height:43px;position:relative;overflow:hidden}
+.rep-kpi:after{content:"";position:absolute;right:-8px;bottom:-10px;width:24px;height:24px;border-radius:999px;background:rgba(37,99,235,.08)}
+.rep-kpi b{display:block;font-size:14px;color:#111827;line-height:1.2}
+.rep-kpi span{display:block;font-size:8.5px;color:#6b7280;text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.3px solid #111827;margin-bottom:10px;flex-shrink:0}
+.rep-cell{border:1px solid #d1d5db;padding:6px 8px;font-size:10.5px;min-height:33px;line-height:1.45}
+.rep-cell strong{color:#111827}
+.rep-tbl{width:100%;border-collapse:collapse;border:1.3px solid #111827;margin-bottom:10px;font-size:10.3px;flex-shrink:0}
+.rep-tbl th,.rep-tbl td{border:1px solid #d1d5db;padding:5px 6px;vertical-align:top;line-height:1.35;word-break:break-word}
+.rep-tbl th{background:linear-gradient(90deg,#dbeafe,#e5e7eb);font-weight:800;text-align:left;color:#111827}
+.rep-tbl thead th{text-transform:none}
+.rep-tbl td:first-child,.rep-tbl th:first-child{width:32px;text-align:center}
+.rep-tbl tr:nth-child(even) td{background:#f8fafc}
+.rep-cat{background:#eef2f7;font-weight:bold}
+.rep-status{display:inline-block;border-radius:999px;padding:2px 7px;font-size:8.8px;font-weight:800;background:#e0f2fe;color:#075985}
+.rep-status.pass{background:#dcfce7;color:#166534}
+.rep-status.warn{background:#fef3c7;color:#92400e}
+.rep-sign{display:flex;justify-content:space-between;gap:20px;margin-top:auto;padding:14px 0 6mm;flex-shrink:0}
+.rep-sign div{width:45%;border-top:1.5px solid #111827;padding-top:7px;text-align:center;font-size:10px;color:#374151}
+.rep-note{border:1px solid #cbd5e1;background:linear-gradient(135deg,#eff6ff,#f8fafc 55%,#fff7ed);padding:8px 10px;margin-bottom:10px;font-size:10.5px;line-height:1.5;flex-shrink:0;min-height:48px}
+.rep-color-band{display:grid;grid-template-columns:2fr 1fr 1fr;height:4px;margin:-2px 0 10px;gap:3px}
+.rep-color-band span:nth-child(1){background:#1d4ed8}
+.rep-color-band span:nth-child(2){background:#16a34a}
+.rep-color-band span:nth-child(3){background:#f97316}
+/* Photo pages */
+.rep-photo-page-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.rep-photo-grid-4{
+  flex:1;min-height:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:8px;
+}
+.rep-photo-grid-6{
+  flex:1;min-height:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr 1fr;
+  gap:7px;
+}
+.rep-photo-card{
+  border:1px solid #cbd5e1;
+  border-radius:4px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:#f8fafc;
+  min-height:0;
+  box-shadow:0 1px 0 rgba(15,23,42,.05);
+}
+.rep-photo-frame{
+  flex:1;min-height:0;
+  padding:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  overflow:hidden;
+}
+.rep-photo-frame img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+}
+.rep-photo-cap{
+  font-size:8.8px;
+  line-height:1.25;
+  padding:5px 6px 5px;
+  border-top:1px solid #dbe3ee;
+  background:linear-gradient(90deg,#eff6ff,#f8fafc);
+  color:#374151;
+  flex-shrink:0;
+  white-space:normal;
+  overflow:hidden;
+  max-height:32px;
+}
+.rep-section-title{font-size:14px;font-weight:bold;margin-bottom:8px;flex-shrink:0}
+.rep-group-title{font-size:12px;font-weight:bold;margin-bottom:6px;flex-shrink:0}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:1200;padding:30px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+@media (max-width:1200px){
+  .span-8,.span-4{grid-column:span 12}
+  .report-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-info-grid .info-item.full{grid-column:span 2}
+  .annotator{grid-template-columns:1fr}
+  .annotator-right{border-left:none;border-top:1px solid #e2e8f0}
+}
+@media (max-width:900px){
+  body{overflow:auto}
+  .workspace{flex-direction:column}
+  .sidebar{width:100%;min-width:0;max-height:44vh}
+  .detail{padding:12px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workflow-head,.report-info-grid{grid-template-columns:1fr}
+  .report-info-grid .info-item.full{grid-column:span 1}
+  .hero{flex-direction:column}
+  .hero-side{text-align:left}
+  .hero-actions{justify-content:flex-start}
+  .defect-item{grid-template-columns:1fr}
+}
+.ov-wrap{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.ov-toolbar{padding:12px 18px;background:#fff;border:1px solid #dbe3ee;border-bottom:none;border-radius:8px 8px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex-shrink:0}
+.ov-table-wrap{flex:1;overflow:auto}
+.ov-tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid #dbe3ee}
+.ov-tbl th{position:sticky;top:0;background:#1f2937;color:#fff;padding:10px 12px;text-align:left;font-weight:700;white-space:nowrap;z-index:2}
+.ov-tbl td{padding:9px 12px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
+.ov-tbl tr:hover td{background:#f8fafc}
+.ov-tbl tr.ov-critical td{background:#fef2f2}
+.ov-tbl tr.ov-high td{background:#fff7ed}
+.ov-tbl tr.ov-medium td{background:#f0fdf4}
+.ov-tbl tr.ov-low td{background:#eff6ff}
+.ov-tbl tr.ov-critical:hover td,.ov-tbl tr.ov-high:hover td,.ov-tbl tr.ov-medium:hover td,.ov-tbl tr.ov-low:hover td{filter:brightness(0.97)}
+.ov-bar{height:8px;border-radius:999px;background:#e2e8f0;width:80px;display:inline-block;vertical-align:middle}
+.ov-bar-fill{height:100%;border-radius:999px}
+.ov-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.ov-group-hdr td{background:#1f2937!important;color:#fff;font-weight:900;font-size:12px;padding:6px 12px;letter-spacing:.4px}
+.view-toggle{display:flex;gap:0;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}
+.view-toggle button{border:none;background:#fff;color:#64748b;padding:8px 14px;font-size:13px;font-weight:600;transition:.15s}
+.view-toggle button.on{background:#2563eb;color:#fff}
+/* v12 workspace redesign */
+body{background:#e8edf4;color:#101827}
+.hdr{min-height:76px;padding:12px 20px;background:linear-gradient(180deg,#ffffff,#f8fafc);border-bottom:1px solid #cfd8e5;box-shadow:0 6px 18px rgba(15,23,42,.07)}
+.brand-icon{background:linear-gradient(135deg,#1d4ed8,#0f766e);box-shadow:0 8px 18px rgba(37,99,235,.22)}
+.brand-name{letter-spacing:.2px}
+.stats{margin-left:4px}
+.stat{background:#fff;border-color:#cfd8e5;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);min-width:112px}
+.actions .btn,.view-toggle{box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.workspace{background:#e8edf4}
+.sidebar{width:360px;min-width:360px;background:#f8fafc;border-right:1px solid #cfd8e5}
+.sb-search{background:#fff;padding:14px}
+.tabs{padding:8px;background:#f8fafc;gap:6px}
+.tab{border:1px solid transparent;border-radius:8px;background:transparent;min-width:auto;padding:8px 10px}
+.tab.on{background:#fff;border-color:#cbd5e1;box-shadow:0 1px 3px rgba(15,23,42,.06);border-bottom-color:#cbd5e1}
+.order-list{padding:12px;background:#eef3f8}
+.orow{border-radius:8px;border-color:#d4ddea;padding:14px 14px 14px 18px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.orow:hover{border-color:#b6c4d7;box-shadow:0 10px 24px rgba(15,23,42,.08)}
+.orow.sel{background:#ffffff;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.detail{background:linear-gradient(180deg,#eef3f8,#e8edf4);padding:22px}
+.grid{gap:18px;max-width:1540px}
+.card{border-color:#d4ddea;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.card-h{background:linear-gradient(180deg,#fff,#f8fafc);padding:14px 18px}
+.card-b{padding:18px}
+.hero{align-items:center}
+.hero-num{font-size:40px;letter-spacing:.3px}
+.hero-product{font-size:20px;color:#1e293b}
+.hero-side{border-left:1px solid #d8e0ea;background:#f8fafc;border-radius:8px;padding:14px;min-width:280px}
+.hero-actions{justify-content:flex-end;gap:7px}
+.btn{border-radius:8px}
+.btn.primary{background:#1d4ed8;border-color:#1d4ed8}
+.btn.success{background:#15803d;border-color:#15803d}
+.btn.warn{background:#c2410c;border-color:#c2410c}
+.info-item,.step,.check,.timeline-main,.defect-item,.photo-cat,.workflow-stat{border-color:#d4ddea;background:#fbfdff}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.workflow-head{grid-template-columns:repeat(3,minmax(0,1fr))}
+.defect-list{max-height:640px;overflow:auto;padding-right:4px}
+.defect-img{width:104px;height:104px}
+.defect-item{grid-template-columns:22px 104px minmax(0,1fr) auto}
+.modal-c{border-radius:14px;box-shadow:0 26px 70px rgba(15,23,42,.28)}
+.modal-h{background:#fff}
+.annotator{grid-template-columns:minmax(0,1fr) 380px}
+.annotator-left{background:#dfe7f1}
+.annotator-stage{border-radius:8px}
+.annotator-count{background:#fff}
+/* v12 report polish */
+.rep-page{padding:12mm 13mm 18mm}
+.rep-page:before{width:56mm;height:56mm;opacity:.95}
+.rep-h{border-bottom:1.8px solid #0f172a;padding-bottom:7px;margin-bottom:9px}
+.rep-h:before{content:"";width:9mm;height:9mm;border-radius:2px;background:linear-gradient(135deg,#1d4ed8 0 42%,#0f766e 42% 70%,#f97316 70%);box-shadow:0 2px 8px rgba(15,23,42,.18)}
+.rep-t{font-size:19px;letter-spacing:.5px}
+.rep-st{font-size:9.5px}
+.rep-kpi-row{gap:8px;margin-bottom:11px}
+.rep-kpi{border-radius:3px;border-color:#cbd5e1;background:linear-gradient(135deg,#ffffff,#f1f5f9)}
+.rep-grid{border-color:#94a3b8}
+.rep-cell{border-color:#d1d5db}
+.rep-tbl{border-color:#64748b;font-size:10px}
+.rep-tbl th{background:linear-gradient(90deg,#dbeafe,#ecfdf5 70%,#fff7ed);border-color:#94a3b8}
+.rep-tbl td{border-color:#cbd5e1}
+.rep-cat td{background:#e2e8f0!important;color:#0f172a;font-weight:900}
+.rep-photo-card{border-color:#cbd5e1;border-radius:5px}
+.rep-photo-cap{background:linear-gradient(90deg,#eff6ff,#ffffff);border-top-color:#cbd5e1}
+.rep-plain .rep-page{padding:12mm 13mm 18mm}
+.rep-plain .rep-t{font-size:20px;text-transform:none;letter-spacing:.3px}
+.rep-plain .rep-st{font-size:10.5px}
+.rep-plain .rep-tbl{font-size:10.5px;margin-bottom:12px}
+.rep-plain .rep-tbl th{text-align:center}
+.rep-group-row td{background:#f4f4f4!important;font-weight:800}
+.rep-total-row td{background:#fff!important;font-weight:800}
+.rep-advice-box{border:1.8px solid #111827;background:#fff;padding:8px 10px;margin:-3px 0 12px;font-size:10.3px;line-height:1.45;color:#111827}
+.rep-advice-box strong{display:block;margin-bottom:3px}
+.rep-overview-title{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;margin:12px 0 7px;color:#374151}
+.rep-overview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rep-overview-grid.compact{grid-template-columns:repeat(var(--overview-cols),1fr)}
+.rep-overview-card{border:1px solid #d1d5db;border-radius:3px;overflow:hidden;background:#fff;break-inside:avoid}
+.rep-overview-card img{display:block;width:100%;height:27mm;object-fit:cover}
+.rep-overview-grid.compact .rep-overview-card img{height:36mm}
+.rep-overview-card div{font-size:8.5px;font-weight:800;padding:4px 5px;line-height:1.2;min-height:16px}
+.rep-detail-page .rep-tbl{font-size:9.2px}
+.rep-detail-page .rep-tbl th,.rep-detail-page .rep-tbl td{padding:4px 5px}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff!important;height:auto;overflow:visible;color:#111827!important}
+  .shell,.modal,.lightbox,#conn-banner{display:none!important}
+  #report-container{display:block!important;background:#fff!important;padding:0!important}
+  .rep-page{
+    width:210mm;
+    height:297mm;
+    margin:0;
+    box-shadow:none;
+    page-break-after:always;
+    break-after:page;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .rep-page:last-child{page-break-after:auto;break-after:auto}
+  .rep-tbl th,.rep-kpi,.rep-note,.rep-photo-cap{ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ov-tbl th{background:#1f2937!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* === Pro PDF Report Optimizer v23 === */
+.report{
+  display:none;
+  padding:0;
+  background:#fff;
+  color:#0f172a;
+  font-family:Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+.rep-page{
+  width:210mm;
+  height:297mm;
+  padding:10mm 11mm 15mm;
+  background:#fff;
+  box-sizing:border-box;
+  margin:0 auto 16px;
+  box-shadow:0 6px 28px rgba(15,23,42,.25);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  position:relative;
+  page-break-after:always;
+  break-after:page;
+}
+.rep-page:last-child{page-break-after:auto;break-after:auto}
+.rep-page:before{display:none}
+.rep-page:after{
+  content:"Factory Tracker Pro · Inspection Report";
+  position:absolute;
+  left:11mm;
+  right:11mm;
+  bottom:5.5mm;
+  border-top:1px solid #d6dee9;
+  padding-top:2.5mm;
+  color:#64748b;
+  font-size:8px;
+  background:linear-gradient(90deg,#0f172a 0 14mm,#2563eb 14mm 28mm,#f97316 28mm 39mm,transparent 39mm) top left/100% 1.4px no-repeat;
+}
+.pro-cover-head{
+  background:linear-gradient(135deg,#06111f 0%,#0f172a 54%,#1d4ed8 100%);
+  color:#fff;
+  border-radius:8px;
+  padding:12mm 11mm 10mm;
+  margin-bottom:8mm;
+  min-height:55mm;
+  position:relative;
+  overflow:hidden;
+}
+.pro-cover-head:after{
+  content:"";
+  position:absolute;
+  right:-18mm;
+  top:-18mm;
+  width:72mm;
+  height:72mm;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.pro-brand-row{display:flex;justify-content:space-between;gap:18px;position:relative;z-index:1}
+.pro-logo{
+  width:18mm;height:18mm;border-radius:5mm;
+  border:1.5px solid rgba(255,255,255,.45);
+  display:grid;place-items:center;
+  font-size:18px;font-weight:900;
+  background:rgba(255,255,255,.10);
+  flex-shrink:0;
+}
+.pro-title-wrap{display:flex;gap:6mm;align-items:flex-start}
+.pro-title{font-size:25px;font-weight:900;letter-spacing:-.4px;line-height:1.05;margin-bottom:2mm}
+.pro-subtitle{font-size:13px;font-weight:800;color:#dbeafe}
+.pro-meta-line{font-size:9px;color:#cbd5e1;margin-top:3mm}
+.pro-result{
+  align-self:flex-start;
+  background:#fff7ed;
+  color:#9a3412;
+  border:1px solid #fed7aa;
+  border-radius:999px;
+  padding:3mm 5mm;
+  font-size:12px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.pro-meta-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:1px solid #d6dee9;
+  border-radius:7px;
+  overflow:hidden;
+  margin-bottom:6mm;
+}
+.pro-meta-item{padding:4mm 4.5mm;border-right:1px solid #d6dee9;background:#fbfdff}
+.pro-meta-item:last-child{border-right:0}
+.pro-k{font-size:7.6px;color:#64748b;font-weight:900;text-transform:uppercase;letter-spacing:.25px;margin-bottom:1.5mm}
+.pro-v{font-size:10.8px;color:#0f172a;font-weight:900;line-height:1.25}
+.pro-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-bottom:6mm}
+.pro-kpi{
+  border:1px solid #d6dee9;
+  border-radius:7px;
+  background:linear-gradient(180deg,#fff,#f8fafc);
+  padding:4.2mm;
+  min-height:30mm;
+}
+.pro-kpi-num{font-size:27px;line-height:1;font-weight:900;color:#0f172a;margin:2.5mm 0 1mm}
+.pro-kpi-label{font-size:8px;color:#64748b;font-weight:900;text-transform:uppercase}
+.pro-kpi-sub{font-size:8.5px;color:#475569;line-height:1.3}
+.pro-two-col{display:grid;grid-template-columns:1.08fr .92fr;gap:5mm;min-height:0}
+.pro-box{
+  border:1px solid #d6dee9;
+  border-radius:7px;
+  background:#fff;
+  padding:5mm;
+  min-height:0;
+}
+.pro-box h2{font-size:15px;margin:0 0 4mm;color:#0f172a;line-height:1.2}
+.pro-bar-row{display:grid;grid-template-columns:33mm 1fr 11mm;gap:3mm;align-items:center;margin:3.2mm 0}
+.pro-bar-label{font-size:8.8px;font-weight:800;color:#334155;line-height:1.2}
+.pro-bar-bg{height:4mm;background:#e5e7eb;border-radius:999px;overflow:hidden}
+.pro-bar-fill{height:100%;border-radius:999px;background:#ef4444}
+.pro-advice{
+  border:1px solid #fed7aa;
+  background:#fff7ed;
+  color:#9a3412;
+  border-radius:6px;
+  padding:4mm;
+  font-size:9.5px;
+  line-height:1.55;
+}
+.pro-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  border:1px solid #cbd5e1;
+  border-radius:6px;
+  overflow:hidden;
+  font-size:8.8px;
+  margin-bottom:4mm;
+}
+.pro-table th{
+  background:linear-gradient(90deg,#eff6ff,#f8fafc);
+  color:#0f172a;
+  font-weight:900;
+  text-align:left;
+  padding:2.8mm 3mm;
+  border-bottom:1px solid #cbd5e1;
+}
+.pro-table td{
+  padding:2.5mm 3mm;
+  border-bottom:1px solid #e2e8f0;
+  vertical-align:top;
+  line-height:1.35;
+  word-break:break-word;
+}
+.pro-table tr:last-child td{border-bottom:0}
+.pro-table tr:nth-child(even) td{background:#fbfdff}
+.pro-total-row td{background:#f1f5f9!important;font-weight:900}
+.pro-group-row td{background:#eaf2ff!important;font-weight:900;color:#1d4ed8}
+.pro-chip{
+  display:inline-block;
+  border-radius:999px;
+  padding:1.2mm 2.4mm;
+  font-size:7.6px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.pro-chip.high{background:#fee2e2;color:#b91c1c}
+.pro-chip.medium{background:#ffedd5;color:#c2410c}
+.pro-chip.low{background:#fef3c7;color:#92400e}
+.pro-chip.pass{background:#dcfce7;color:#166534}
+.pro-chip.retest{background:#fff7ed;color:#9a3412}
+.pro-section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:8mm;
+  border-bottom:2px solid #0f172a;
+  padding-bottom:3mm;
+  margin-bottom:4mm;
+}
+.pro-section-head.no-sub{justify-content:flex-start}
+.pro-section-title{font-size:17px;font-weight:900;color:#0f172a;line-height:1.15}
+.pro-section-sub{font-size:8.8px;color:#64748b;text-align:right;line-height:1.35}
+.pro-band{display:grid;grid-template-columns:28mm 18mm 12mm 1fr;gap:1.2mm;height:1.3mm;margin:-2mm 0 4mm}
+.pro-band span:nth-child(1){background:#0f172a}
+.pro-band span:nth-child(2){background:#2563eb}
+.pro-band span:nth-child(3){background:#f97316}
+.pro-band span:nth-child(4){background:#e2e8f0}
+.pro-overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:3mm}
+.pro-overview-card{border:1px solid #d6dee9;border-radius:5px;overflow:hidden;background:#fff}
+.pro-overview-card img{display:block;width:100%;height:35mm;object-fit:cover;background:#eef2f7}
+.pro-overview-card div{font-size:8px;font-weight:800;line-height:1.25;padding:2mm 2.5mm}
+.pro-photo-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4mm}
+.pro-photo-grid.six{grid-template-rows:1fr 1fr 1fr;gap:3mm}
+.pro-photo-card{
+  min-height:0;
+  border:1px solid #cbd5e1;
+  border-radius:6px;
+  overflow:hidden;
+  background:#f8fafc;
+  display:flex;
+  flex-direction:column;
+}
+.pro-photo-frame{
+  flex:1;
+  min-height:0;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2.5mm;
+}
+.pro-photo-frame img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pro-photo-cap{
+  flex-shrink:0;
+  border-top:1px solid #d6dee9;
+  background:linear-gradient(90deg,#eff6ff,#fff);
+  padding:2mm 2.5mm;
+  font-size:8px;
+  line-height:1.25;
+  max-height:20mm;
+  overflow:hidden;
+}
+.pro-photo-code{font-weight:900;color:#0f172a}
+.pro-empty{
+  border:1px dashed #cbd5e1;
+  border-radius:7px;
+  padding:8mm;
+  color:#94a3b8;
+  text-align:center;
+  font-size:11px;
+}
+.pro-sign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:auto;margin-bottom:7mm}
+.pro-sign-box{border:1px solid #cbd5e1;border-radius:6px;min-height:34mm;padding:4mm;text-align:center}
+.pro-sign-title{font-weight:900;font-size:10px}
+.pro-sign-line{border-top:1.5px solid #0f172a;margin-top:17mm;padding-top:2mm;font-size:8px;color:#64748b}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+  .shell,.modal,.lightbox,#conn-banner{display:none!important}
+  #report-container{display:block!important;background:#fff!important;padding:0!important}
+  .rep-page{
+    width:210mm!important;
+    height:297mm!important;
+    margin:0!important;
+    box-shadow:none!important;
+    page-break-after:always!important;
+    break-after:page!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .rep-page:last-child{page-break-after:auto!important;break-after:auto!important}
+  .pro-cover-head,.pro-kpi,.pro-table th,.pro-advice,.pro-photo-cap,.pro-chip,.pro-band span{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+}
+.pro-defect-summary-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4mm;
+  margin-bottom:5mm;
+}
+.pro-defect-summary-card{
+  border:1px solid #d6dee9;
+  border-radius:7px;
+  background:linear-gradient(180deg,#ffffff,#f8fafc);
+  padding:4mm;
+  min-height:24mm;
+}
+.pro-defect-summary-card .name{
+  font-size:10px;
+  font-weight:900;
+  color:#0f172a;
+  line-height:1.25;
+}
+.pro-defect-summary-card .count{
+  font-size:24px;
+  font-weight:900;
+  line-height:1;
+  margin-top:3mm;
+  color:#1d4ed8;
+}
+.pro-defect-summary-card .meta{
+  font-size:8px;
+  color:#64748b;
+  margin-top:1.5mm;
+}
+.pro-defect-index{
+  border:1px solid #d6dee9;
+  border-radius:7px;
+  padding:4mm;
+  background:#fff;
+}
+.pro-defect-index h2{
+  font-size:13px;
+  margin:0 0 3mm;
+}
+.pro-chip-cloud{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2mm;
+  align-content:flex-start;
+  max-height:94mm;
+  overflow:hidden;
+}
+.pro-index-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:1.8mm;
+  border:1px solid #dbe3ee;
+  background:#f8fafc;
+  border-radius:999px;
+  padding:1.4mm 2.4mm;
+  font-size:7.8px;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.pro-index-no{
+  background:#0f172a;
+  color:#fff;
+  border-radius:999px;
+  padding:.8mm 1.5mm;
+  font-weight:900;
+}
+.pro-defect-note{
+  margin-top:4mm;
+  border:1px solid #fed7aa;
+  background:#fff7ed;
+  color:#9a3412;
+  border-radius:6px;
+  padding:3mm 4mm;
+  font-size:9px;
+  line-height:1.45;
+}
+/* === v29 Image Safe Mode: backup/import + missing image guard === */
+.v29-backup-tools{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin:10px 0 0;
+}
+.v29-backup-tools .btn{
+  min-height:34px;
+  padding:7px 10px;
+}
+.v29-missing{
+  border:1px dashed #ef4444!important;
+  background:#fff1f2!important;
+  color:#b91c1c!important;
+  font-weight:900;
+}
+.v29-hidden-input{display:none!important}
+.pro-cover-advice-only{
+  display:grid;
+  grid-template-columns:1fr;
+  margin-top:0;
+}
+.pro-cover-advice-only .pro-box{
+  min-height:36mm;
+}
+.export-progress{
+  position:fixed;
+  inset:0;
+  z-index:20000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(15,23,42,.66);
+  backdrop-filter:blur(3px);
+}
+.export-progress.show{display:flex}
+.export-progress-card{
+  width:min(440px,100%);
+  border:1px solid #dbe3ee;
+  border-radius:14px;
+  background:#fff;
+  padding:24px;
+  box-shadow:0 24px 70px rgba(15,23,42,.34);
+  text-align:center;
+}
+.export-spinner{
+  width:38px;
+  height:38px;
+  margin:0 auto 14px;
+  border:4px solid #dbeafe;
+  border-top-color:#2563eb;
+  border-radius:50%;
+  animation:export-spin .8s linear infinite;
+}
+.export-progress-title{font-size:17px;font-weight:900;color:#0f172a}
+.export-progress-detail{margin-top:7px;font-size:12px;color:#64748b;line-height:1.5}
+@keyframes export-spin{to{transform:rotate(360deg)}}
+@media print{
+  .export-progress{display:none!important}
+}
+@media screen{
+.hdr{padding:14px max(22px,calc((100vw - 1440px)/2));gap:28px;flex-wrap:wrap}
+.grid{max-width:1440px}.bill-pick{display:flex;align-items:center;gap:12px;flex:1;min-width:0;font-size:15px;font-weight:700}
+.bill-pick span{white-space:nowrap}.bill-pick small{color:#64748b;font-weight:500}
+.bill-pick select{min-width:0;max-width:720px;font-size:15px;cursor:pointer}
+.actions{flex-wrap:nowrap}.actions .btn{min-width:78px}
+.brand-sub{font-size:12px;margin-top:5px}.btn span:last-child,.bi .en,.card-title .en{font-size:12px}
+.lbl{font-size:14px;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:baseline;color:#334155}
+.lbl .en{font-weight:500;color:#65738a;font-size:12px}
+.info-item .sel,.info-item .txt{font-size:15px}
+.report-info-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.report-info-grid .info-item.full{grid-column:1/-1}
+.report-info-grid .info-item:first-child{grid-column:span 2}
+.report-info-grid .info-item:nth-child(8){grid-column:span 2}
+.report-info-grid .info-item:nth-child(9){grid-column:span 2}
+@media(min-width:1051px){.report-info-grid .info-item:nth-child(16){grid-column:span 2}}
+.quick-actions{display:flex;flex-wrap:wrap;gap:9px}.quick-actions .btn{min-height:45px;flex:1;min-width:112px}
+.bill-contract{font:600 14px Consolas,monospace;color:#475569;overflow-wrap:anywhere}
+.card-h{flex-wrap:wrap}
+@media(max-width:1050px){.hdr{gap:14px}.report-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-info-grid .info-item:nth-child(8),.report-info-grid .info-item:nth-child(9){grid-column:1/-1}.span-6{grid-column:span 12}.detail{padding:14px}}
+@media(max-width:850px){.hdr{padding:12px 14px;gap:10px}.bill-pick{order:3;flex-basis:100%}.brand-icon{display:none}.brand-name{font-size:16px}.brand-sub{font-size:10px}.actions .btn{min-width:0;padding:6px 8px}.actions .btn span{font-size:12px}.card-b,.card-h{padding:12px}.brand{flex-shrink:1}.workspace{min-height:0}.shell{height:100dvh}}
+@media(max-width:550px){.report-info-grid{grid-template-columns:1fr}.report-info-grid .info-item:first-child{grid-column:1/-1}.shell{height:auto;overflow:visible;min-height:100dvh}.workspace,.detail{overflow:visible}.bill-pick select{padding:10px 5px;font-size:14px}.bill-pick small{display:none}.btn span:last-child{font-size:11px}.defect-item{grid-template-columns:18px 78px minmax(0,1fr)}.defect-img{width:78px;height:78px}.defect-actions{grid-column:1/-1;display:flex}.card-h{gap:6px}.detail{padding:10px}.quick-actions .btn{min-width:120px}}
+}
+#newBillDialog{position:fixed;inset:0;margin:auto;padding:0;width:min(540px,94vw);max-height:92dvh;overflow:auto;border:1px solid #d4ddea;border-radius:14px;color:#17253b;box-shadow:0 22px 65px #0f172a40}#newBillDialog::backdrop{background:#0f172a66}
+.new-bill-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.new-bill-fields label{font-weight:600;font-size:14px}.new-bill-fields em{color:#b91c1c;font-style:normal}.new-bill-fields .sel{display:block;margin-top:6px;font-weight:400;font-size:15px}.wide-field{grid-column:1/-1}
+#billError{color:#b91c1c;font-size:14px;margin:12px 0}.new-bill-buttons{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+@media(max-width:1080px){.hdr .bill-pick{order:3;flex-basis:100%}.bill-pick select{max-width:none}.hdr{gap:12px}}
+@media(max-width:550px){.hdr .actions{margin:0;flex:1;gap:6px}.hdr .actions .btn{flex:1;white-space:nowrap}.hdr .brand{width:100%}.hdr .brand>div:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.new-bill-fields{grid-template-columns:1fr}}
+@media print{#newBillDialog{display:none!important}}
+@media screen{
+#hdr{gap:24px;flex-wrap:nowrap;flex:none;min-height:74px}
+#hdr .actions{gap:9px;flex:none}
+#hdr .actions .btn{flex-direction:row;padding:0 14px;font-size:14px;font-weight:600}
+#hdr .brand-name{letter-spacing:.03em}#hdr .brand-sub{font-size:11px}
+.bill-nav{display:flex;align-self:stretch;gap:18px;align-items:stretch;margin:-14px 0;flex-shrink:0}
+.bill-nav a{display:flex;align-items:center;position:relative;text-decoration:none;color:#526378;font-size:15px;font-weight:600;padding:0 4px}
+.bill-nav a[aria-current]{color:#1d4ed8}
+.bill-nav a[aria-current]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:4px;background:#1d4ed8}
+.bill-nav a:hover{color:#1d4ed8}
+.bill-list{max-width:1440px;margin:0 auto 20px}
+.bill-title,.bill-tools,.bill-search{display:flex;align-items:center;gap:12px}
+.bill-title{margin:4px 0 20px;flex-wrap:wrap}
+.bill-title h1{font-size:24px;line-height:1.4;margin:0}
+#orderCount{font-size:14px;color:#52647a;font-variant-numeric:tabular-nums}
+.bill-tools{margin-left:auto}.bill-tools .sel{width:124px;height:41px;font-size:14px;cursor:pointer}
+.bill-search{background:white;border:1px solid #cbd5e1;border-radius:8px;height:41px;padding:0 12px;gap:9px;color:#65758a;width:min(360px,40vw)}
+.bill-search:focus-within{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb14}
+.bill-search input{border:0;outline:none;background:none;flex:1;min-width:0;font-size:14px;color:#14243d}
+.bill-table{border-radius:12px;overflow:hidden;border:1px solid #d4ddea;background:#fff;box-shadow:0 4px 16px #15274908}
+.bill-table table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;color:#263951;font-size:15px}
+.bill-table th{background:#f8fafc;color:#4b5e74;font-size:14px;font-weight:600}
+.bill-table td,.bill-table th{padding:14px 18px;vertical-align:middle;text-align:left;border-bottom:1px solid #e3e9f1;overflow-wrap:anywhere}
+.bill-table th:first-child{width:17%}.bill-table th:nth-child(2){width:28%}.bill-table th:nth-child(3){width:17%}
+.bill-table th:nth-child(4){width:10%}.bill-table th:nth-child(5){width:9%}.bill-table th:nth-child(6){width:10%}
+.bill-table tr:last-child td{border:0}.bill-table tbody tr:hover{background:#f6faff}
+.bill-table a{text-decoration:none;color:#1d4ed8;font-weight:600}.bill-table a:hover{text-decoration:underline}
+.bill-id a{font:700 17px Consolas,monospace}.bill-table small{display:block;margin-top:4px;color:#62748b;font-size:13px}
+.bill-name b{font-weight:600;color:#162840}.bill-go a{white-space:nowrap;font-size:14px}
+.bill-tag{display:inline-flex;padding:4px 10px;border-radius:6px;background:#edf1f6;color:#53657a;font-size:14px;line-height:1.45}
+.bill-tag.pass{background:#e2f6eb;color:#126740}.bill-tag.fail{background:#ffebec;color:#b52227}.bill-tag.retest{background:#fff2d5;color:#96550b}
+.bill-table td.bill-empty{text-align:center;padding:54px 12px;color:#64748b}
+@media(max-width:1150px){#hdr{flex-wrap:wrap;gap:14px}#hdr .bill-pick{order:3;flex:1 0 100%}#hdr .bill-pick select{max-width:none}.bill-table th,.bill-table td{padding:12px}.bill-table th:nth-child(3){width:14%}.bill-table th:nth-child(6){width:11%}.bill-nav{margin:0}.bill-nav a{min-height:40px}.bill-table{font-size:14px}.bill-table .bill-tag{padding:4px 6px}}
+@media(max-width:900px){#hdr{gap:12px}.bill-table{background:none;box-shadow:none;overflow:visible;border:0}.bill-table thead{display:none}.bill-table table,.bill-table tbody{display:block;width:100%}.bill-table tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d4ddea;border-radius:10px;background:white;margin-bottom:12px;padding:12px;gap:9px 15px}.bill-table td{display:block;padding:0;border:0;font-size:14px}.bill-table .bill-id{grid-column:1;grid-row:1}.bill-go{grid-column:2;grid-row:1;align-self:center;justify-self:end}.bill-go a{display:inline-block;padding:7px 10px;background:#eff6ff;border-radius:6px}.bill-name,.bill-empty{grid-column:1/-1}.bill-name{padding-bottom:10px!important;border-bottom:1px solid #e2e8f0!important}.bill-table td[data-k]:before{content:attr(data-k);display:inline-block;font-size:13px;color:#65758a;margin-right:8px}.bill-table .bill-name b{font-size:16px}}
+@media(max-width:740px){.bill-title{margin:0 0 12px}.bill-tools{width:100%;gap:8px}.bill-tools .sel{width:106px;padding:0 7px}.bill-search{width:auto;flex:1;min-width:0}.bill-title h1{font-size:21px}#hdr .brand{flex:1;width:auto}#hdr .brand-sub{display:none}#hdr .actions{order:2;width:100%;margin:0}#hdr .actions .btn{flex:1;min-width:0;white-space:nowrap;padding:0 8px}.bill-nav{margin-left:auto}}
+@media(max-width:550px){body{overflow:auto}.shell{min-height:100dvh;height:auto}.detail{min-width:0;overflow:visible}.workspace{min-width:0;overflow:visible}#hdr{padding:10px 12px;gap:9px}.bill-nav a{font-size:14px;min-height:32px}.bill-nav{gap:12px}.bill-table td[data-k]{min-width:0}.bill-search input{font-size:13px}}
+}
+</style>
+</head>
+<body>
+<dialog id="newBillDialog" aria-labelledby="newBillTitle">
+<form id="newBillForm" onsubmit="event.preventDefault();submitBillOrder(this)">
+<div class="card-h"><div><strong id="newBillTitle">新建订单</strong><div class="brand-sub">EASTCOAST CONCESSIONS LLC · BILL</div></div><button class="btn" type="button" aria-label="关闭" onclick="this.closest('dialog').close()">×</button></div>
+<div class="card-b">
+<div class="new-bill-fields">
+<label>订单号 <em>*</em><input id="newBillId" class="sel" required name="no" maxlength="64" placeholder="如 26316" autocomplete="off"></label>
+<label>合同编号<input class="sel" name="contract" maxlength="64" placeholder="选填"></label>
+<label class="wide-field">产品名称 <em>*</em><input class="sel" required name="product" maxlength="120" placeholder="如 4.2m Custom Trailer (项目名称)"></label>
+<label>产品尺寸<input class="sel" name="size" maxlength="52" placeholder="如 4.2 m"></label>
+<label>VIN 号<input class="sel" name="vin" maxlength="40" placeholder="选填"></label>
+</div>
+<div role="alert" id="billError"></div>
+<div class="new-bill-buttons"><button type="button" class="btn" onclick="this.closest('dialog').close()">取消</button><button class="btn primary" id="saveBillOrder" type="submit">创建并填写报告</button></div>
+</div></form></dialog>
+<div class="shell">
+  <div class="hdr" id="hdr"></div>
+  <div class="workspace">
+    <main class="detail" id="detail"></main>
+  </div>
+</div>
+<div id="report-container" class="report"></div>
+<div id="exportProgress" class="export-progress" role="status" aria-live="polite" aria-busy="true">
+  <div class="export-progress-card">
+    <div class="export-spinner"></div>
+    <div class="export-progress-title" id="exportProgressTitle">正在准备报告 / Preparing report</div>
+    <div class="export-progress-detail" id="exportProgressDetail">请稍候 / Please wait</div>
+  </div>
+</div>
+<div class="modal" id="checklistModal">
+  <div class="modal-c wide">
+    <div class="modal-h">
+      <div class="card-title bi"><span>检查清单</span><span class="en">Inspection Checklist</span></div>
+      <button class="btn" onclick="closeChecklist()"><span>关闭</span><span>Close</span></button>
+    </div>
+    <div class="modal-b">
+      <div id="checklistModalBody"></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="defectModal">
+  <div class="modal-c wide">
+    <div class="modal-h">
+      <div class="card-title bi"><span>缺陷照片标注</span><span class="en">Defect Photo Annotation</span></div>
+      <div class="annotator-nav">
+        <button class="btn" onclick="switchDefect(-1)"><span>上一张</span><span>Previous</span></button>
+        <span class="annotator-count" id="defectNavCount">- / -</span>
+        <button class="btn" onclick="switchDefect(1)"><span>下一张</span><span>Next</span></button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" onclick="setAnnotatorTool('pan')"><span>浏览</span><span>Pan</span></button>
+        <button class="btn primary" onclick="setAnnotatorTool('rect')"><span>画框</span><span>Draw Box</span></button>
+        <button class="btn" onclick="closeDefectModal()"><span>关闭</span><span>Close</span></button>
+      </div>
+    </div>
+    <div class="annotator">
+      <div class="annotator-left">
+        <div class="annotator-stage">
+          <canvas id="annoCanvas"></canvas>
+        </div>
+      </div>
+      <div class="annotator-right">
+        <div class="modal-b">
+          <div class="info-grid">
+            <div class="info-item"><label class="lbl" style="display:flex;justify-content:space-between;align-items:center"><span>缺陷分类 / Category</span><button class="btn" style="padding:2px 8px;font-size:10px" onclick="openDefectTypeMgr()">+ 管理</button></label>
+              <select class="sel" id="def-type"></select>
+            </div>
+            <div class="info-item"><label class="lbl"><span>严重等级</span><span class="en">Severity</span></label>
+              <select class="sel" id="def-severity">
+                <option value="高 / High">高 / High</option>
+                <option value="中 / Medium">中 / Medium</option>
+                <option value="低 / Low">低 / Low</option>
+              </select>
+            </div>
+            <div class="info-item"><label class="lbl"><span>状态</span><span class="en">Status</span></label>
+              <select class="sel" id="def-status">
+                <option value="待处理 / Open">待处理 / Open</option>
+                <option value="整改中 / In Progress">整改中 / In Progress</option>
+                <option value="已关闭 / Closed">已关闭 / Closed</option>
+              </select>
+            </div>
+            <div class="info-item"><label class="lbl"><span>位置</span><span class="en">Location</span></label><input class="sel" id="def-location" placeholder="例如：左后侧护板 / Left rear panel"></div>
+            <div class="info-item full"><label class="lbl"><span>描述与整改建议</span><span class="en">Description & Action</span></label><textarea class="txt" id="def-note"></textarea></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn success" id="saveDefectBtn"><span>保存缺陷</span><span>Save Defect</span></button>
+            <button class="btn" id="undoAnnoBtn"><span>撤销框选</span><span>Undo Box</span></button>
+            <button class="btn danger" id="clearAnnoBtn"><span>清空框选</span><span>Clear Boxes</span></button>
+          </div>
+          <div class="anno-list" id="annoList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="defectTypeMgrModal">
+  <div class="modal-c" style="max-width:620px">
+    <div class="modal-h">
+      <div class="card-title bi"><span>缺陷类型管理</span><span class="en">Defect Type Manager</span></div>
+      <button class="btn" onclick="closeDefectTypeMgr()"><span>关闭</span><span>Close</span></button>
+    </div>
+    <div class="modal-b" style="max-height:60vh;overflow:auto">
+      <div id="defectTypeList" style="display:grid;gap:6px;margin-bottom:16px"></div>
+      <div style="border-top:1px solid #e2e8f0;padding-top:16px">
+        <div class="lbl" style="font-weight:900;margin-bottom:10px"><span>➕ 新增缺陷类型（中英文均需填写）</span><span class="en">Add New Type (both languages required)</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
+          <div><label class="lbl"><span>中文名称</span></label><input class="sel" id="new-type-zh" placeholder="例：油漆不良"></div>
+          <div><label class="lbl"><span>English Name</span></label><input class="sel" id="new-type-en" placeholder="e.g. Poor paint"></div>
+          <button class="btn primary" onclick="addDefectType()" style="height:42px;padding:0 16px"><span>保存</span><span>Save</span></button>
+        </div>
+        <div id="new-type-err" style="color:#dc2626;font-size:12px;margin-top:6px;display:none">请同时填写中文和英文 / Both fields are required</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" onclick="closeLB()">
+  <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
+</div>
+<input type="file" id="fileInput" style="display:none" multiple accept="image/*,.pdf,.xlsx,.xls">
+<script>
+
+const TODAY=new Date();TODAY.setHours(0,0,0,0)
+const billDate=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const BILL_SPACE='EASTCOAST_CONCESSIONS_LLC_BILL_v37'
+const allowedID=id=>typeof id==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(id)&&!(id in Object.prototype)
+let billStorageWarn=false
+function storageError(){
+ if(billStorageWarn)return
+ billStorageWarn=true
+ alert('本机存储空间不足或不可用，请在关闭前导出订单备份。')
+}
+const LOCAL={
+ async set(k,v){
+  try{
+   if(k.startsWith('ftp-')){
+     const thumb=k.startsWith('ftp-thumb-')
+     const id=k.slice(thumb?10:4)
+     if(await v29IdbSet(thumb?V29_THUMB_STORE:V29_PHOTO_STORE,id,v))return true
+   }
+   localStorage.setItem(BILL_SPACE+':'+k,JSON.stringify(v));return true
+  }catch{storageError();return false}
+ },
+ async get(k){
+  try{
+   if(k.startsWith('ftp-')){
+     const thumb=k.startsWith('ftp-thumb-')
+     const id=k.slice(thumb?10:4)
+     const saved=await v29IdbGet(thumb?V29_THUMB_STORE:V29_PHOTO_STORE,id)
+     if(saved)return saved
+   }
+   return JSON.parse(localStorage.getItem(BILL_SPACE+':'+k)||'null')
+  }catch{storageError();return null}
+ }
+}
+const REMOTE=LOCAL
+
+/* === v29: persistent photo database + project backup === */
+const V29_DB_NAME=BILL_SPACE+"-photos";
+const V29_DB_VERSION=1;
+const V29_PHOTO_STORE="photos";
+const V29_THUMB_STORE="thumbs";
+function v29OpenDB(){
+  return new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window)) return resolve(null);
+    const req=indexedDB.open(V29_DB_NAME,V29_DB_VERSION);
+    req.onupgradeneeded=()=>{
+      const db=req.result;
+      if(!db.objectStoreNames.contains(V29_PHOTO_STORE)) db.createObjectStore(V29_PHOTO_STORE);
+      if(!db.objectStoreNames.contains(V29_THUMB_STORE)) db.createObjectStore(V29_THUMB_STORE);
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>resolve(null);
+  });
+}
+async function v29IdbGet(store,key){
+  const db=await v29OpenDB();
+  if(!db) return null;
+  return new Promise(resolve=>{
+    const tx=db.transaction(store,"readonly");
+    const req=tx.objectStore(store).get(key);
+    req.onsuccess=()=>resolve(req.result ?? null);
+    req.onerror=()=>resolve(null);
+  });
+}
+async function v29IdbSet(store,key,value){
+  const db=await v29OpenDB();
+  if(!db) return false;
+  return new Promise(resolve=>{
+    const tx=db.transaction(store,"readwrite");
+    tx.objectStore(store).put(value,key);
+    tx.oncomplete=()=>resolve(true);
+    tx.onerror=()=>resolve(false);
+  });
+}
+async function v29IdbDelete(store,key){
+  const db=await v29OpenDB();
+  if(!db) return false;
+  return new Promise(resolve=>{
+    const tx=db.transaction(store,"readwrite");
+    tx.objectStore(store).delete(key);
+    tx.oncomplete=()=>resolve(true);
+    tx.onerror=()=>resolve(false);
+  });
+}
+async function v29IdbEntries(store){
+  const db=await v29OpenDB();
+  if(!db) return [];
+  return new Promise(resolve=>{
+    const out=[];
+    const tx=db.transaction(store,"readonly");
+    const req=tx.objectStore(store).openCursor();
+    req.onsuccess=()=>{
+      const cur=req.result;
+      if(cur){out.push([cur.key,cur.value]);cur.continue();}
+      else resolve(out);
+    };
+    req.onerror=()=>resolve(out);
+  });
+}
+async function v29StorePhoto(id,full,thumb){
+  if(full) await v29IdbSet(V29_PHOTO_STORE,id,full);
+  if(thumb) await v29IdbSet(V29_THUMB_STORE,id,thumb);
+}
+async function v29LoadPhoto(id){
+  return await v29IdbGet(V29_PHOTO_STORE,id);
+}
+async function v29LoadThumb(id){
+  return await v29IdbGet(V29_THUMB_STORE,id);
+}
+function v29Download(filename,text){
+  const blob=new Blob([text],{type:"application/json;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+async function v29ExportProjectBackup(){
+  try{
+    const orderId=selId;
+    if(!orderId) return alert("请先选择一个订单 / Please select an order first");
+    await loadOrderFullPhotos(orderId);
+    const db=ensureDb(orderId);
+    const photoIds=collectOrderPhotoIds(db);
+    const photos={};
+    const thumbs={};
+    for(const id of photoIds){
+      photos[id]=PHOTO_CACHE[id] || await v29LoadPhoto(id) || await LOCAL.get(photoKey(id)) || "";
+      thumbs[id]=THUMB_CACHE[id] || await v29LoadThumb(id) || await LOCAL.get(thumbKey(id)) || "";
+    }
+    const payload={
+      version:"BILL-v37",space:BILL_SPACE,
+      exportedAt:new Date().toISOString(),
+      orderId,
+      order:allOrders().find(x=>x.i===orderId)||null,
+      orderData:db,
+      customTypes:CUSTOM_TYPES||[],
+      photos,
+      thumbs
+    };
+    v29Download(`BILL-${orderId}-factory-report-backup.json`,JSON.stringify({billReport:payload}));
+  }catch(e){
+    console.error(e);
+    alert("导出备份失败 / Export failed");
+  }
+}
+async function v29ImportProjectBackup(file){
+  try{
+    const text=await file.text();
+    const payload=JSON.parse(text)?.billReport||{};
+    const orderId=payload.orderId || payload.order?.i;
+    if(payload.space!==BILL_SPACE||payload.version!=="BILL-v37"||!allowedID(orderId)||payload.order?.i!==orderId||!payload.orderData?.repInfo)return alert("请选择 BILL 专用订单备份。");
+    if(!confirm("恢复 BILL 订单 "+orderId+" 的备份？此操作将替换这笔订单当前的记录。"))return;
+    if(payload.order){
+      const exists=EXTRA.some(x=>x.i===payload.order.i)||DEFAULT_ORDERS.some(x=>x.i===payload.order.i);
+      if(!exists) EXTRA.push(payload.order);
+      await REMOTE.set(ORDERS_KEY,EXTRA);
+    }
+    if(payload.customTypes && Array.isArray(payload.customTypes)){
+      CUSTOM_TYPES=payload.customTypes;
+      await REMOTE.set(TYPES_KEY,CUSTOM_TYPES);
+    }
+    if(payload.orderData){
+      DB[orderId]=payload.orderData;
+      await REMOTE.set(orderKey(orderId),payload.orderData);
+    }
+    const photos=payload.photos||{};
+    const thumbs=payload.thumbs||{};
+    for(const [id,data] of Object.entries(photos)){
+      if(data){PHOTO_CACHE[id]=data;await LOCAL.set(photoKey(id),data);await v29IdbSet(V29_PHOTO_STORE,id,data);}
+    }
+    for(const [id,data] of Object.entries(thumbs)){
+      if(data){THUMB_CACHE[id]=data;await LOCAL.set(thumbKey(id),data);await v29IdbSet(V29_THUMB_STORE,id,data);}
+    }
+    await selectOrder(orderId);
+    alert("导入完成 / Backup imported");
+  }catch(e){
+    console.error(e);
+    alert("导入失败：请确认是 BILL 订单备份 JSON / Import failed");
+  }
+}
+function v29OpenImport(){
+  let input=document.getElementById("v29-import-input");
+  if(!input){
+    input=document.createElement("input");
+    input.type="file";
+    input.accept="application/json,.json";
+    input.id="v29-import-input";
+    input.className="v29-hidden-input";
+    input.onchange=async()=>{const f=input.files&&input.files[0]; if(f) await v29ImportProjectBackup(f); input.value="";};
+    document.body.appendChild(input);
+  }
+  input.click();
+}
+function v29ReportMissingImages(orderId){
+  const db=ensureDb(orderId);
+  const ids=collectOrderPhotoIds(db);
+  const missing=ids.filter(id=>!PHOTO_CACHE[id]&&!THUMB_CACHE[id]);
+  if(missing.length){
+    console.warn("Missing images:",missing);
+  }
+  return missing;
+}
+function setConnStatus(){storageError()}
+const ORDERS_KEY="bill-orders";const TYPES_KEY="bill-defect-types";
+const orderKey=id=>`fto-${id}`;
+const photoKey=id=>`ftp-${id}`;
+const thumbKey=id=>`ftp-thumb-${id}`;
+const DEFAULT_STAGE="making outside";
+// In-memory photo cache: photoId → dataUrl
+const PHOTO_CACHE={};
+const THUMB_CACHE={};
+const DEFAULT_DEFECT_TYPES=[
+  {zh:"未对齐",en:"Not aligned"},
+  {zh:"螺母外露",en:"Nuts is on top"},
+  {zh:"缺灯",en:"No lamp"},
+  {zh:"气泡",en:"Bubbles"},
+  {zh:"接缝间隙",en:"Joint gap"},
+  {zh:"缺铆钉",en:"No rivets"},
+  {zh:"划痕",en:"Scratch mark"},
+  {zh:"油漆不良",en:"Poor paint"},
+  {zh:"不匹配",en:"Not match"},
+  {zh:"断电/无电",en:"No electricity"},
+  {zh:"异物/杂物",en:"Oddment"},
+  {zh:"打胶不良",en:"Poor glue"},
+  {zh:"焊点外露",en:"Exposed solder joint"},
+  {zh:"缺盖板",en:"No cover"},
+  {zh:"卡扣缺失",en:"Miss snap"},
+  {zh:"未固定",en:"Not properly secured"},
+  {zh:"无法关闭",en:"Can't be closed"},
+  {zh:"抛光不良",en:"Poor polish"},
+  {zh:"凹痕",en:"Dent mark"},
+  {zh:"门板打胶不良",en:"Poor glue on door"},
+  {zh:"其他",en:"Other"}
+];
+let CUSTOM_TYPES=[];  // loaded from storage
+function allDefectTypes(){
+  return [...DEFAULT_DEFECT_TYPES,...CUSTOM_TYPES];
+}
+function typeValue(t){return `${t.zh} / ${t.en}`;}
+function refreshDefectTypeSelect(currentVal){
+  const sel=document.getElementById("def-type");
+  if(!sel) return;
+  const types=allDefectTypes();
+  sel.innerHTML=types.map(t=>`<option value="${typeValue(t)}">${typeValue(t)}</option>`).join("");
+  if(currentVal) sel.value=currentVal;
+  if(!sel.value&&types.length) sel.value=typeValue(types[0]);
+}
+function makeThumb(dataUrl,maxSide=220){
+  return new Promise(resolve=>{
+    if(!dataUrl||!String(dataUrl).startsWith("data:image/")) return resolve(dataUrl||"");
+    const img=new Image();
+    img.onload=()=>{
+      const ratio=Math.min(maxSide/img.width,maxSide/img.height,1);
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(img.width*ratio));
+      canvas.height=Math.max(1,Math.round(img.height*ratio));
+      const c=canvas.getContext("2d");
+      c.drawImage(img,0,0,canvas.width,canvas.height);
+      resolve(canvas.toDataURL("image/jpeg",0.72));
+    };
+    img.onerror=()=>resolve(dataUrl);
+    img.src=dataUrl;
+  });
+}
+async function savePhoto(dataUrl){
+  const id=uid()+uid()+uid();
+  PHOTO_CACHE[id]=dataUrl;
+  const thumb=await makeThumb(dataUrl);
+  THUMB_CACHE[id]=thumb;
+  await LOCAL.set(photoKey(id),dataUrl);
+  await LOCAL.set(thumbKey(id),thumb);
+  return id;
+}
+// Resolves a photo object (which may have photoId or legacy dataUrl) to a displayable URL
+function v29MissingSvg(label="Missing Image"){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+    <rect width="320" height="220" fill="#fff1f2"/>
+    <rect x="18" y="18" width="284" height="184" rx="14" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="160" y="104" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle" fill="#b91c1c">${label}</text>
+    <text x="160" y="132" font-family="Arial" font-size="13" text-anchor="middle" fill="#991b1b">Re-import backup or upload again</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function resolveUrl(obj){
+  if(!obj) return "";
+  if(obj.photoId){const c=PHOTO_CACHE[obj.photoId];if(c) return c;const t=THUMB_CACHE[obj.photoId];if(t) return t;return v29MissingSvg();}
+  return obj.dataUrl||"";
+}
+function resolveThumb(obj){
+  if(!obj) return "";
+  if(obj.photoId){
+    const t=THUMB_CACHE[obj.photoId];
+    if(t) return t;
+    const c=PHOTO_CACHE[obj.photoId];
+    if(c) return c;
+    return v29MissingSvg();
+  }
+  return obj.dataUrl||"";
+}
+async function ensurePhotoLoaded(id){
+  if(!id) return "";
+  if(PHOTO_CACHE[id]) return PHOTO_CACHE[id];
+  let full=await v29LoadPhoto(id);
+  if(full===null) full=await LOCAL.get(photoKey(id));
+  if(full!==null && full){
+    PHOTO_CACHE[id]=full;
+    if(!THUMB_CACHE[id]){
+      let thumb=await v29LoadThumb(id);
+      if(thumb===null) thumb=await LOCAL.get(thumbKey(id));
+      if(!thumb) thumb=await makeThumb(full);
+      THUMB_CACHE[id]=thumb;
+      await v29StorePhoto(id,full,thumb);
+      await LOCAL.set(thumbKey(id),thumb);
+    }
+    return full;
+  }
+  const thumb=await v29LoadThumb(id) || await LOCAL.get(thumbKey(id));
+  if(thumb){
+    THUMB_CACHE[id]=thumb;
+    return thumb;
+  }
+  return "";
+}
+function collectOrderPhotoIds(db){
+  const ids=new Set();
+  const col=obj=>{if(obj?.photoId) ids.add(obj.photoId);};
+  (db.defects||[]).forEach(d=>{col(d.photo);if(d.annotatedPhotoId) ids.add(d.annotatedPhotoId);});
+  (db.detailPhotos||[]).forEach(col);
+  Object.values(db.stepPhotos||{}).forEach(list=>(list||[]).forEach(col));
+  (db.notes||[]).forEach(n=>(n.photos||[]).forEach(col));
+  col(db.drawing);
+  return [...ids];
+}
+async function loadOrderPhotos(orderId){
+  const db=DB[orderId];
+  if(!db) return;
+  const arr=collectOrderPhotoIds(db).filter(id=>!(id in THUMB_CACHE));
+  if(!arr.length) return;
+  const results=await Promise.all(arr.map(async id=>{
+    let thumb=await v29LoadThumb(id);
+    if(thumb===null) thumb=await LOCAL.get(thumbKey(id));
+    return {id,thumb};
+  }));
+  await Promise.all(results.map(async item=>{
+    if(item.thumb!==null && item.thumb){
+      THUMB_CACHE[item.id]=item.thumb;
+      await v29IdbSet(V29_THUMB_STORE,item.id,item.thumb);
+      return;
+    }
+    let full=await v29LoadPhoto(item.id);
+    if(full===null) full=await LOCAL.get(photoKey(item.id));
+    if(full===null || !full) return;
+    PHOTO_CACHE[item.id]=full;
+    const thumb=await makeThumb(full);
+    THUMB_CACHE[item.id]=thumb;
+    await v29StorePhoto(item.id,full,thumb);
+    await LOCAL.set(thumbKey(item.id),thumb);
+  }));
+}
+async function loadOrderFullPhotos(orderId){
+  const db=ensureDb(orderId);
+  const ids=collectOrderPhotoIds(db);
+  await Promise.all(ids.map(id=>ensurePhotoLoaded(id)));
+}
+// Migrate old inline-dataUrl photos to separate keys (runs once on first load)
+async function migrateInlinePhotos(){
+  let any=false;
+  for(const [oid,data] of Object.entries(DB)){
+    let changed=false;
+    const migPh=async obj=>{
+      if(obj?.dataUrl&&!obj.photoId){obj.photoId=await savePhoto(obj.dataUrl);delete obj.dataUrl;changed=true;}
+    };
+    for(const d of data.defects||[]){
+      await migPh(d.photo);
+      if(d.annotatedDataUrl&&!d.annotatedPhotoId){d.annotatedPhotoId=await savePhoto(d.annotatedDataUrl);delete d.annotatedDataUrl;changed=true;}
+    }
+    for(const ph of data.detailPhotos||[]) await migPh(ph);
+    for(const list of Object.values(data.stepPhotos||{})) for(const ph of list||[]) await migPh(ph);
+    for(const note of data.notes||[]) for(const ph of note.photos||[]) await migPh(ph);
+    await migPh(data.drawing);
+    if(changed){await REMOTE.set(orderKey(oid),data);any=true;}
+  }
+  return any;
+}
+const FILTERS=[
+  {key:"all",zh:"全部",en:"All"},
+  {key:"critical",zh:"紧急",en:"Critical"},
+  {key:"high",zh:"高优先",en:"High"},
+  {key:"medium",zh:"中优先",en:"Medium"},
+  {key:"low",zh:"低优先",en:"Low"},
+  {key:"archived",zh:"已归档",en:"Archived"}
+];
+const COL={
+  critical:{bg:"#fef2f2",bar:"#dc2626",tx:"#7f1d1d",zh:"紧急",en:"Critical"},
+  high:{bg:"#fff7ed",bar:"#d97706",tx:"#78350f",zh:"高优先",en:"High"},
+  medium:{bg:"#f0fdf4",bar:"#16a34a",tx:"#14532d",zh:"中优先",en:"Medium"},
+  low:{bg:"#eff6ff",bar:"#2563eb",tx:"#1e3a8a",zh:"低优先",en:"Low"}
+};
+const STAGES={
+  "not started":{zh:"未开始",en:"Not Started"},
+  "making outside":{zh:"外部制作",en:"Making Outside"},
+  "making inside":{zh:"内部制作",en:"Making Inside"},
+  "painting":{zh:"喷涂中",en:"Painting"},
+  "finishing":{zh:"收尾中",en:"Finishing"},
+  "ready for inspection":{zh:"待质检",en:"Ready for Inspection"},
+  "inspection pending fix":{zh:"质检待返修",en:"Inspection Pending Fix"},
+  "inspection passed":{zh:"质检通过",en:"Inspection Passed"},
+  "ready to ship":{zh:"待发货",en:"Ready to Ship"},
+  "shipped":{zh:"已发货",en:"Shipped"}
+};
+const FOLLOW_UPS={
+  pending:{zh:"待办",en:"Pending"},
+  nudged:{zh:"已催办",en:"Nudged"},
+  responded:{zh:"已反馈",en:"Responded"}
+};
+const PRIORITIES={
+  critical:{zh:"紧急",en:"Critical"},
+  high:{zh:"高优先",en:"High"},
+  medium:{zh:"中优先",en:"Medium"},
+  low:{zh:"低优先",en:"Low"}
+};
+const STEPS=[
+  {key:"Chassis",zh:"底盘",en:"Chassis"},
+  {key:"Frame",zh:"框架",en:"Frame"},
+  {key:"Wiring",zh:"布线",en:"Wiring"},
+  {key:"Windows",zh:"车窗",en:"Windows"},
+  {key:"Painting",zh:"喷涂",en:"Painting"},
+  {key:"Cabinets",zh:"柜体",en:"Cabinets"},
+  {key:"Gluing",zh:"打胶",en:"Gluing"},
+  {key:"Lights",zh:"车灯",en:"Lights"},
+  {key:"Finished",zh:"完成",en:"Finished"}
+];
+const CHECKLIST=[
+  {catZh:"照明",catEn:"Lighting",zh:"编号、颜色、操作",en:"Number, Colour, Operation"},
+  {catZh:"照明",catEn:"Lighting",zh:"位置与角度",en:"Position and Angles"},
+  {catZh:"照明",catEn:"Lighting",zh:"功能",en:"Function"},
+  {catZh:"一般结构",catEn:"General Construction",zh:"布线",en:"Wiring"},
+  {catZh:"一般结构",catEn:"General Construction",zh:"焊接",en:"Welding"},
+  {catZh:"一般结构",catEn:"General Construction",zh:"螺母、螺栓、附件",en:"Nuts, Bolts, Accessories"},
+  {catZh:"反光器",catEn:"Reflectors",zh:"数量、颜色、形状",en:"Number, Colour, Shape"},
+  {catZh:"制动",catEn:"Brakes",zh:"电缆和材料",en:"Cables and Materials"},
+  {catZh:"制动",catEn:"Brakes",zh:"紧急断开电缆",en:"Breakaway Cable"},
+  {catZh:"联轴器",catEn:"Coupling",zh:"装配与操作",en:"Fitting and Operation"},
+  {catZh:"牌照",catEn:"Plates",zh:"尺寸与位置",en:"Size and Position"},
+  {catZh:"整车合规",catEn:"Overall Compliance",zh:"重量检查",en:"Weight Check"},
+  {catZh:"整车合规",catEn:"Overall Compliance",zh:"尺寸检查",en:"Dimensions Check"},
+  {catZh:"整车合规",catEn:"Overall Compliance",zh:"关键部件合规",en:"Key Components Compliance"},
+  {catZh:"刹车目检",catEn:"Brake Check Visual",zh:"刹车管路",en:"Brake Lines"},
+  {catZh:"刹车手检",catEn:"Brake Check Manual",zh:"手刹功能",en:"Handbrake Function"},
+  {catZh:"部件检查",catEn:"Component Check",zh:"联轴器、车轴、牵引杆",en:"Coupling, Axles, Drawbar"},
+  {catZh:"轮胎检查",catEn:"Tyre Check",zh:"轮胎规格与标识",en:"Tyre Size and Markings"},
+  {catZh:"轮胎检查",catEn:"Tyre Check",zh:"气压",en:"Air Pressure"},
+  {catZh:"质量尺寸",catEn:"Mass / Dimensions",zh:"实际重量与尺寸",en:"Actual Weight and Dimensions"},
+  {catZh:"照明测试",catEn:"Lighting Test",zh:"尾灯、雾灯、倒车、转向",en:"Tail, Fog, Reverse, Signal"},
+  {catZh:"照明测试",catEn:"Lighting Test",zh:"前后位置灯与反光器",en:"Position Lamps and Reflectors"}
+];
+const DEFAULT_ORDERS=[
+  {
+    "i": "26284",
+    "name": "Jennifer Stropoli Arabica",
+    "p": "4.2m Tandem-axle custom trailer (Jennifer Stropoli Arabica)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026284",
+    "spec": "4.2米双轴定制车",
+    "size": "4.2 m"
+  },
+  {
+    "i": "26285",
+    "name": "Nexdine Aerostream",
+    "p": "4.2m Mirror-finish trailer (Nexdine Aerostream)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026285",
+    "spec": "4.2米镜面清风",
+    "size": "4.2 m"
+  },
+  {
+    "i": "26277",
+    "name": "No Good Coffee",
+    "p": "4.2m Tandem-axle custom trailer (No Good Coffee)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026277",
+    "spec": "4.2米双轴定制车",
+    "size": "4.2 m"
+  },
+  {
+    "i": "26293",
+    "name": "Alex Horse Trailer",
+    "p": "4.2m Tandem-axle horse trailer (Alex Horse Trailer)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026293",
+    "spec": "4.2米双轴运马车",
+    "size": "4.2 m"
+  },
+  {
+    "i": "26296",
+    "name": "Buddin Steel horse trailer",
+    "p": "3.65m Tandem-axle horse trailer (Buddin Steel horse trailer)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026296",
+    "spec": "3.65米双轴运马车",
+    "size": "3.65 m"
+  },
+  {
+    "i": "26281",
+    "name": "Robert Maltese Ironline",
+    "p": "4.6m Tandem-axle round-front custom trailer (Robert Maltese Ironline)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026281",
+    "spec": "4.6米双轴圆头方形定制车",
+    "size": "4.6 m"
+  },
+  {
+    "i": "26300",
+    "name": "Bella Arabica",
+    "p": "4.9m Custom tandem trailer with decorative metal panels (Bella Arabica)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026300",
+    "spec": "4.9米双轴金属雕花板定制车",
+    "size": "4.9 m"
+  },
+  {
+    "i": "26304",
+    "name": "Kate Amendola Mighty Mite",
+    "p": "3.05m Tandem-axle oval FRP trailer with raised front (Kate Amendola Mighty Mite)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026304",
+    "spec": "3.05米双轴玻璃钢椭圆车带抬头",
+    "size": "3.05 m"
+  },
+  {
+    "i": "26292",
+    "name": "Anthony Steel Box",
+    "p": "4.2m Tandem-axle steel box trailer (Anthony Steel Box)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026292",
+    "spec": "4.2米双轴铁艺方形车",
+    "size": "4.2 m"
+  },
+  {
+    "i": "26313",
+    "name": "Water Wizz Aerostream",
+    "p": "4.9m Mirror-finish trailer (Water Wizz Aerostream)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026313",
+    "spec": "4.9米镜面清风",
+    "size": "4.9 m"
+  },
+  {
+    "i": "26315",
+    "name": "Dewy's Airstream",
+    "p": "5.5m Mirror-finish trailer (Dewy's Airstream)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026315",
+    "spec": "5.5米镜面清风",
+    "size": "5.5 m"
+  },
+  {
+    "i": "26314",
+    "name": "Joseph Z's Trailer",
+    "p": "4.2m Horse trailer (Joseph Z's Trailer)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026314",
+    "spec": "4.2米运马车",
+    "size": "4.2 m"
+  },
+  {
+    "i": "26312",
+    "name": "Lauren Savo Horse With Porch",
+    "p": "4.6m Horse trailer with porch (Lauren Savo Horse With Porch)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026312",
+    "spec": "4.6米运马车带阳台",
+    "size": "4.6 m"
+  },
+  {
+    "i": "26276",
+    "name": "Marcell Mighty Mite",
+    "p": "2.44m Tandem-axle oval FRP trailer with raised front (Marcell Mighty Mite)",
+    "s": "",
+    "d": "",
+    "contract": "Wjiao2026276",
+    "spec": "2.44米双轴玻璃钢椭圆带抬头",
+    "size": "2.44 m"
+  }
+];
+const PRESET_STAGES={};
+let DB={};
+let EXTRA=[];
+let selId=null;
+let uploadCtx=null;
+let annotator={orderId:null,defectId:null,tool:"rect",image:null,pending:null,drag:null};
+function bi(zh,en){return `<span>${esc(zh)}</span><span class="en">${esc(en)}</span>`;}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function escJ(s){return String(s||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'");}
+function uid(){return Math.random().toString(36).slice(2,10);}
+function pd(s){if(!s)return null;const [y,m,d]=s.split(".");return new Date(+y,+m-1,+d);}
+function daysLeft(s){const d=pd(s);return d?Math.ceil((d-TODAY)/86400000):null;}
+function urgency(days){if(days===null)return"low";if(days<=7)return"critical";if(days<=14)return"high";if(days<=30)return"medium";return"low";}
+function pctColor(p){return p>=75?"#16a34a":p>=50?"#d97706":p>0?"#f97316":"#dc2626";}
+function fmtDate(ts){return ts?new Date(ts).toLocaleDateString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"}):"";}
+function fmtDateTime(ts){return ts?new Date(ts).toLocaleString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"";}
+function chunk(arr,size){const out=[];for(let i=0;i<arr.length;i+=size)out.push(arr.slice(i,i+size));return out;}
+function groupBy(arr,keyFn){
+  const map=new Map();
+  arr.forEach(item=>{
+    const key=keyFn(item);
+    if(!map.has(key)) map.set(key,[]);
+    map.get(key).push(item);
+  });
+  return Array.from(map.entries());
+}
+function allOrders(){return EXTRA.concat(DEFAULT_ORDERS);}
+function activeOrder(){return allOrders().find(o=>o.i===selId)||null;}
+const DEFAULT_CLIENT="EASTCOAST CONCESSIONS LLC";
+const DEFAULT_ATTN="BILL";
+const DETAIL_CATEGORIES=[
+  {key:"body",zh:"车外照片",en:"Exterior Photos"},
+  {key:"interior",zh:"车内照片",en:"Interior Photos"},
+  {key:"dimension",zh:"尺寸照片",en:"Dimension Photos"}
+];
+function detailCat(key){return DETAIL_CATEGORIES.find(c=>c.key===key)||DETAIL_CATEGORIES[0];}
+function normalizeDetailCategory(category){
+  const s=String(category||"").toLowerCase();
+  if(s.includes("interior")||s.includes("车内")) return "interior";
+  if(s.includes("dimension")||s.includes("尺寸")) return "dimension";
+  if(s.includes("exterior")||s.includes("车外")) return "body";
+  return "body";
+}
+function normalizeDetailLabel(label,categoryKey,index){
+  const cat=detailCat(categoryKey);
+  const fallback=`${cat.en} ${index}`;
+  return String(label||fallback).replace(/Body Photos/gi,"Exterior Photos").replace(/车身照片/g,"车外照片");
+}
+function chineseToEnglish(raw){
+  const text=String(raw||"").trim();
+  const parts=text.split(/\s*\/\s*/).filter(Boolean);
+  if(parts.length>=2) return englishOnlyText(parts.slice(1).join(" / "));
+  const pairs=[
+    ...DEFAULT_DEFECT_TYPES,
+    ...CUSTOM_TYPES,
+    ...DETAIL_CATEGORIES,
+    ...Object.values(STAGES),
+    ...Object.values(FOLLOW_UPS),
+    ...Object.values(PRIORITIES),
+    ...STEPS,
+    ...CHECKLIST.map(x=>({zh:x.zh,en:x.en})),
+    ...CHECKLIST.map(x=>({zh:x.catZh,en:x.catEn}))
+  ];
+  const hit=pairs.find(item=>item?.zh&&text===item.zh);
+  return hit?.en||"";
+}
+function englishOnlyText(raw,fallback=""){
+  const text=String(raw||fallback||"").trim();
+  if(!text) return "";
+  const mapped=chineseToEnglish(text);
+  if(mapped) return mapped;
+  const parts=text.split(/\s*\/\s*/).filter(Boolean);
+  if(parts.length>=2) return parts.slice(1).join(" / ").trim();
+  return text
+    .replace(/[\u3400-\u9fff\uf900-\ufaff]/g,"")
+    .replace(/[（）【】《》。，、；：？！“”‘’]/g,"")
+    .replace(/\s*\/\s*/g," / ")
+    .replace(/\s{2,}/g," ")
+    .replace(/^[\s/|,.;:-]+|[\s/|,.;:-]+$/g,"")
+    .trim();
+}
+function localizedText(value,isZh,fallback=""){
+  const raw=String(value||fallback||"").replace(/Body Photos/gi,"Exterior Photos").replace(/车身照片/g,"车外照片").trim();
+  if(!raw) return "";
+  const parts=raw.split(/\s*\/\s*/).filter(Boolean);
+  if(parts.length>=2) return isZh ? parts[0].trim() : parts.slice(1).join(" / ").trim();
+  if(!isZh) return englishOnlyText(raw,fallback);
+  return raw;
+}
+function localizedDetailLabel(photo,isZh,index){
+  const cat=detailCat(photo.categoryKey||photo.category);
+  const fallback=`${isZh?cat.zh:cat.en} ${index}`;
+  const label=String(photo.label||"").trim();
+  if(!label) return fallback;
+  const normalized=normalizeDetailLabel(label,cat.key,index);
+  if(isZh && new RegExp(`^${cat.en}\\s+\\d+$`,"i").test(normalized)) return fallback;
+  return localizedText(normalized,isZh,fallback);
+}
+function ensureDb(id){
+  if(!DB[id]) DB[id]={stage:PRESET_STAGES[id]||DEFAULT_STAGE,loadDate:"",notes:[],steps:{},checks:{},checkNotes:{},stepPhotos:{},detailPhotos:[],followUp:"pending",drawing:null,defects:[],manualPriority:"",archived:false,repInfo:{vin:"-",inspector:"ALAN",date:billDate(),site:"Assembly Plant",client:DEFAULT_CLIENT,attn:DEFAULT_ATTN,location:"Jimo, Qingdao, China",inspectionType:"Pre-shipment Inspection",instruction:"YES",orderedQty:"1 unit",productSize:allOrders().find(o=>o.i===id)?.size||"",productWeight:"NA",sampleSize:"1 UNIT",aqlLevel:"Level II",finalResult:"Pending",advice:""}};
+  DB[id].loadDate ??= "";
+  if(!DB[id].notes) DB[id].notes=[];
+  if(!DB[id].steps) DB[id].steps={};
+  if(!DB[id].checks) DB[id].checks={};
+  if(!DB[id].checkNotes) DB[id].checkNotes={};
+  if(!DB[id].stepPhotos) DB[id].stepPhotos={};
+  if(!DB[id].detailPhotos) DB[id].detailPhotos=[];
+  DB[id].detailPhotos.forEach(ph=>{ph.category=normalizeDetailCategory(ph.category);});
+  if(!DB[id].defects) DB[id].defects=[];
+  DB[id].manualPriority ??= "";
+  DB[id].archived ??= false;
+  if(!DB[id].repInfo) DB[id].repInfo={vin:"-",inspector:"ALAN",date:billDate(),site:"Assembly Plant",client:DEFAULT_CLIENT,attn:DEFAULT_ATTN,location:"Jimo, Qingdao, China",inspectionType:"Pre-shipment Inspection",instruction:"YES",orderedQty:"1 unit",productSize:allOrders().find(o=>o.i===id)?.size||"",productWeight:"NA",sampleSize:"1 UNIT",aqlLevel:"Level II",finalResult:"Pending",advice:""};
+  if(!DB[id].repInfo.client) DB[id].repInfo.client=DEFAULT_CLIENT;
+  if(!DB[id].repInfo.attn) DB[id].repInfo.attn=DEFAULT_ATTN;
+  DB[id].repInfo.vin ??= "-";
+  DB[id].repInfo.location ??= "Jimo, Qingdao, China";
+  DB[id].repInfo.inspectionType ??= "Pre-shipment Inspection";
+  DB[id].repInfo.instruction ??= "YES";
+  DB[id].repInfo.orderedQty ??= "1 unit";
+  DB[id].repInfo.productSize ??= "";
+  DB[id].repInfo.productWeight ??= "NA";
+  DB[id].repInfo.sampleSize ??= "1 UNIT";
+  DB[id].repInfo.aqlLevel ??= "Level II";
+  DB[id].repInfo.finalResult ??= "Pending";
+  DB[id].repInfo.advice ??= "";
+  if(!DB[id].followUp) DB[id].followUp="pending";
+  return DB[id];
+}
+async function loadState(){
+  EXTRA=(await REMOTE.get(ORDERS_KEY))||[];
+  CUSTOM_TYPES=(await REMOTE.get(TYPES_KEY))||[];
+  DB={};
+  const allIds=[...new Set([...EXTRA.map(o=>o.i),...DEFAULT_ORDERS.map(o=>o.i)])];
+  const results=await Promise.all(allIds.map(id=>REMOTE.get(orderKey(id))));
+  allIds.forEach((id,i)=>{if(results[i]) DB[id]=results[i];});
+  await migrateInlinePhotos();
+}
+async function saveState(){
+  await REMOTE.set(ORDERS_KEY,EXTRA);
+  await REMOTE.set(TYPES_KEY,CUSTOM_TYPES);
+  await Promise.all(Object.entries(DB).map(([id,data])=>REMOTE.set(orderKey(id),data)));
+}
+function collectDetailPhotos(db){
+  const photos=[];
+  const counters={body:0,interior:0,dimension:0};
+  (db.detailPhotos||[]).forEach(ph=>{
+    const key=normalizeDetailCategory(ph.category);
+    const cat=detailCat(key);
+    counters[key]++;
+    photos.push({
+      categoryKey:key,
+      category:`${cat.zh} / ${cat.en}`,
+      label:normalizeDetailLabel(ph.label,key,counters[key]),
+      dataUrl:resolveUrl(ph)
+    });
+  });
+  return photos;
+}
+function summarizeDefects(defects){
+  const map=new Map();
+  defects.forEach(d=>{
+    const key=d.title?.trim()||d.type||"Other";
+    map.set(key,(map.get(key)||0)+1);
+  });
+  return Array.from(map.entries()).map(([name,count])=>({name,count}));
+}
+
+
+function openBillOrder(){
+ const dlg=document.getElementById('newBillDialog')
+ document.getElementById('newBillForm').reset()
+ document.getElementById('billError').textContent=''
+ dlg.showModal()
+ document.getElementById('newBillId').focus()
+}
+async function createBillOrder(fields){
+ const id=fields.no.trim(),name=fields.product.trim(),contract=fields.contract.trim(),size=fields.size.trim(),vin=fields.vin.trim()
+ if(!allowedID(id))throw Error('订单号请使用字母、数字、短横线或下划线，并以字母或数字开头。')
+ if(!name)throw Error('请填写产品名称。')
+ const key=s=>String(s||'').trim().toLowerCase()
+ const existing=allOrders()
+ if(existing.some(x=>key(x.i)===key(id)||key(x.contract)===key(id)))throw Error('该订单号已存在，请从订单列表选择或换一个编号。')
+ if(contract&&existing.some(x=>key(x.contract)===key(contract)||key(x.i)===key(contract)))throw Error('该合同编号已存在，请核对。')
+ const record={i:id,p:name,name,s:'',d:'',contract,spec:size,size,customBill:true}
+ EXTRA.unshift(record)
+ const db=ensureDb(id)
+ db.repInfo.vin=vin||'-'
+ if(!await LOCAL.set(ORDERS_KEY,EXTRA)){
+  EXTRA.shift();delete DB[id];throw Error('未能保存新订单。请检查浏览器的本地存储权限和剩余空间。')
+ }
+ if(!await LOCAL.set(orderKey(id),db))storageError()
+ await selectOrder(id)
+}
+async function submitBillOrder(form){
+ const msg=document.getElementById('billError'),save=document.getElementById('saveBillOrder')
+ if(save.disabled)return
+ msg.textContent='';save.disabled=true
+ try{
+  await createBillOrder(Object.fromEntries(new FormData(form)))
+  document.getElementById('newBillDialog').close()
+  document.getElementById('billOrder').focus()
+ }catch(e){msg.textContent=e.message||'未能新建订单，请重试。'}
+ finally{save.disabled=false}
+}
+
+
+let billPage='orders',orderQuery='',orderStatus='all',orderScroll=0
+const billOutcomes={all:'全部结果',pending:'待定',pass:'通过',retest:'复检',fail:'不通过'}
+function billOutcome(value){
+ if(/复检|retest|recheck/i.test(value))return 'retest'
+ return resultKind(value)
+}
+function renderHeader(){
+ const order=activeOrder(),onList=billPage==='orders'
+ document.title=onList?'BILL · 订单列表':`BILL · ${order?.i||''} · 报告生成`
+ document.getElementById('hdr').innerHTML=`
+ <div class="brand"><div class="brand-icon">EC</div><div><div class="brand-name">BILL</div><div class="brand-sub">EASTCOAST CONCESSIONS LLC</div></div></div>
+ <nav class="bill-nav" aria-label="工作页面">
+ <a href="#orders" ${onList?'aria-current="page"':''}>订单列表</a>
+ <a href="#report/${esc(order?.i)}" ${onList?'':'aria-current="page"'}>报告生成</a>
+ </nav>
+ ${onList?'':`<label class="bill-pick"><span>订单</span><select aria-label="选择订单" class="sel" id="billOrder" onchange="selectOrder(this.value)">${allOrders().map(x=>`<option value="${esc(x.i)}" ${x.i===order?.i?'selected':''}>${esc(x.i)}　${esc(x.name||x.p)}${x.spec?' · '+esc(x.spec):''}</option>`).join('')}</select></label>`}
+ <div class="actions">
+ ${onList?'':`<button class="btn" onclick="v29ExportProjectBackup()">备份本单</button>`}
+ <button class="btn" onclick="v29OpenImport()">恢复备份</button>
+ <button class="btn primary" type="button" onclick="openBillOrder()">＋ 新建订单</button></div>`
+}
+function orderRows(){
+ const query=orderQuery.trim().toLowerCase()
+ const rows=allOrders().filter(o=>{
+   const rep=DB[o.i]?.repInfo||{}
+   return (orderStatus==='all'||billOutcome(rep.finalResult||'Pending')===orderStatus)&&(!query||[o.i,o.contract,o.name,o.p,o.spec,rep.productSize,rep.vin].join(' ').toLowerCase().includes(query))
+ })
+ document.getElementById('orderCount').textContent=rows.length+' / '+allOrders().length+' 笔'
+ const content=rows.map(o=>{
+   const data=DB[o.i],rep=data?.repInfo||{},status=billOutcome(rep.finalResult||'Pending')
+   const checked=CHECKLIST.filter(t=>['pass','recheck'].includes(data?.checks?.[t.en])).length
+   const vin=rep.vin&&rep.vin!=='-'?rep.vin:'—'
+   const href='#report/'+o.i
+   return `<tr>
+   <td class="bill-id"><a href="${esc(href)}">${esc(o.i)}</a><small>${esc(o.contract||'—')}</small></td>
+   <td class="bill-name"><b>${esc(o.name||o.p)}</b><small>${esc(!o.customBill&&o.spec?o.spec:(rep.productSize||o.size||'—'))}</small></td>
+   <td data-k="VIN">${esc(vin)}</td>
+   <td data-k="检查项">${checked} / ${CHECKLIST.length}</td>
+   <td data-k="缺陷">${data?.defects?.length||0}</td>
+   <td data-k="检验结果"><span class="bill-tag ${status}">${esc(rep.finalResult&&status==='pending'&&!/^(pending|待定)$/i.test(rep.finalResult)?rep.finalResult:billOutcomes[status])}</span></td>
+   <td class="bill-go"><a href="${esc(href)}" aria-label="打开 ${esc(o.i)} 报告">打开报告</a></td>
+   </tr>`
+ }).join('')
+ document.getElementById('billRows').innerHTML=content||`<tr><td class="bill-empty" colspan="7">没有匹配的订单。<button type="button" class="btn" onclick="resetOrders()">清空筛选</button></td></tr>`
+}
+function resetOrders(){orderQuery='';orderStatus='all';orderScroll=0;renderOrders()}
+function renderOrders(){
+ const main=document.getElementById('detail')
+ main.innerHTML=`<section class="bill-list" aria-label="订单列表">
+ <div class="bill-title"><h1>订单列表</h1><span role="status" id="orderCount"></span>
+ <div class="bill-tools"><label class="bill-search"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" value="${esc(orderQuery)}" placeholder="搜索订单号、合同编号、产品或 VIN" aria-label="搜索订单" oninput="orderQuery=this.value;orderRows()"></label>
+ <select class="sel" aria-label="筛选检验结果" onchange="orderStatus=this.value;orderRows()">${Object.entries(billOutcomes).map(([k,v])=>`<option value="${k}" ${k===orderStatus?'selected':''}>${v}</option>`).join('')}</select></div></div>
+ <div class="bill-table"><table><thead><tr><th>订单号 / 合同编号</th><th>产品名称 / 规格</th><th>VIN</th><th>已检项</th><th>缺陷数</th><th>检验结果</th><th>操作</th></tr></thead><tbody id="billRows"></tbody></table></div></section>`
+ orderRows()
+ main.scrollTop=orderScroll
+}
+function render(){renderHeader();if(billPage==='orders')renderOrders();else renderDetail()}
+async function selectOrder(id,route=true){
+ if(!allOrders().some(x=>x.i===id))return
+ const main=document.getElementById('detail')
+ if(billPage==='orders')orderScroll=main.scrollTop||0
+ selId=id;billPage='report'
+ if(route&&window.location.hash!=='#report/'+id){
+   try{window.history.pushState(null,'','#report/'+id)}catch{window.location.hash='report/'+id}
+ }
+ main.innerHTML='<div class="empty">正在加载报告…</div>'
+ await loadOrderPhotos(id)
+ if(selId!==id||billPage!=='report')return
+ render();main.scrollTop=0
+}
+async function billRoute(){
+ const hash=window.location.hash
+ const id=hash.startsWith('#report/')?hash.slice(8):''
+ if(id&&allOrders().some(x=>x.i===id)){await selectOrder(id,false);return}
+ billPage='orders';render()
+}
+window.addEventListener('hashchange',billRoute)
+function renderChecklistHtml(id){
+  const db=ensureDb(id);
+  let html="";
+  let lastCat="";
+  CHECKLIST.forEach(item=>{
+    const cat=`${item.catZh} / ${item.catEn}`;
+    if(cat!==lastCat){
+      html+=`<div class="check-cat">${cat}</div>`;
+      lastCat=cat;
+    }
+    const key=item.en;
+    const st=db.checks[key];
+    html+=`
+      <div class="check">
+        <div class="check-top">
+          <div class="check-name">${bi(item.zh,item.en)}</div>
+          <div class="check-actions">
+            <button class="check-btn pass ${st==="pass"?"on":""}" onclick="setCheck('${id}','${escJ(key)}','pass')">通过 / Pass</button>
+            <button class="check-btn recheck ${st==="recheck"?"on":""}" onclick="setCheck('${id}','${escJ(key)}','recheck')">复检 / Retest</button>
+          </div>
+        </div>
+        <div style="margin-top:8px">
+          <input class="ipt" placeholder="备注 / Notes" value="${esc(db.checkNotes[key]||"")}" onchange="setCheckNote('${id}','${escJ(key)}',this.value)">
+        </div>
+      </div>
+    `;
+  });
+  return html;
+}
+function openChecklist(id){
+  document.getElementById("checklistModalBody").innerHTML=renderChecklistHtml(id);
+  document.getElementById("checklistModal").classList.add("show");
+}
+function closeChecklist(){document.getElementById("checklistModal").classList.remove("show");}
+function renderDetail(){
+  if(billPage!=="report")return;
+  const o=activeOrder();
+  const detail=document.getElementById("detail");
+  if(!o){
+    detail.innerHTML=`<div class="empty">请在订单列表选择订单<br>Select an order to continue</div>`;
+    return;
+  }
+  const db=ensureDb(o.i);
+  const defects=db.defects;
+  const detailOnlyPhotos=db.detailPhotos||[];
+  const checklistPass=Object.values(db.checks||{}).filter(v=>v==="pass").length;
+  const checklistRetest=Object.values(db.checks||{}).filter(v=>v==="recheck").length;
+  const defectHtml=defects.length?defects.map(d=>`
+    <div class="defect-item">
+      <input class="defect-check defect-select-${esc(o.i)}" type="checkbox" value="${esc(d.id)}">
+      <img class="defect-img" src="${getDefectThumb(d)}" onclick="openDefectPhoto('${o.i}','${d.id}')" alt="">
+      <div class="defect-main">
+        <div class="defect-title">${esc(d.type||d.title||"其他 / Other")}</div>
+        <div class="defect-sub">
+          <span class="chip">${esc(d.type||"其他 / Other")}</span>
+          <span class="chip">${esc(d.severity||"中 / Medium")}</span>
+          <span class="chip">${esc(d.status||"待处理 / Open")}</span>
+          <span class="chip">${(d.annotations||[]).length} 框 / boxes</span>
+        </div>
+        <div class="defect-note small">${esc(d.location||"")} ${d.note?`<br>${esc(d.note)}`:""}</div>
+      </div>
+      <div class="defect-actions">
+        <button class="btn" onclick="openDefectModal('${o.i}','${d.id}')"><span>编辑标注</span><span>Edit</span></button>
+        <button class="btn danger" onclick="deleteDefect('${o.i}','${d.id}')"><span>删除</span><span>Delete</span></button>
+      </div>
+    </div>
+  `).join(""):`<div class="muted">暂无缺陷。点击“导入缺陷照片 / Import Defect Photos”批量加入并标注。<br>No defects yet. Use the import button to batch add defect photos.</div>`;
+  const detailByCat=DETAIL_CATEGORIES.map(cat=>({
+    ...cat,
+    photos:detailOnlyPhotos
+      .map((ph,index)=>({...ph,_index:index}))
+      .filter(ph=>normalizeDetailCategory(ph.category)===cat.key)
+  }));
+  const detailCategoryHtml=detailByCat.map(cat=>`
+    <div class="photo-cat">
+      <div class="photo-cat-top">
+        <div class="photo-cat-title">${esc(cat.zh)}<span>${esc(cat.en)}</span></div>
+        <div class="photo-cat-actions">
+          <span class="mini-count">${cat.photos.length} 张 / photos</span>
+          <label class="checkline"><input type="checkbox" onchange="toggleAllDetailPhotos('${o.i}','${cat.key}',this.checked)">全选 / All</label>
+          <button class="btn danger" onclick="deleteSelectedDetailPhotos('${o.i}','${cat.key}')"><span>删除所选</span><span>Delete</span></button>
+        </div>
+      </div>
+      <div class="quick-actions" style="margin-bottom:10px">
+        <span class="mini-count">${cat.photos.length ? "已导入 / Imported" : "等待导入 / Pending"}</span>
+      </div>
+      <div class="detail-thumb-grid">
+        ${cat.photos.length?cat.photos.map((ph,idx)=>`
+          <div class="detail-thumb">
+            <input class="detail-check detail-select-${o.i}-${cat.key}" type="checkbox" value="${ph._index}">
+            <button class="photo-del" title="Delete" onclick="deleteDetailPhoto('${o.i}',${ph._index})">×</button>
+            <img class="pthumb" src="${resolveThumb(ph)}" title="${esc(normalizeDetailLabel(ph.label,cat.key,idx+1))}" onclick="openDetailPhoto('${o.i}',${ph._index})" alt="">
+          </div>
+        `).join(""):`<span class="muted small">暂无</span>`}
+      </div>
+    </div>
+  `).join("");
+  detail.innerHTML=`
+    <div class="grid">
+      <div class="card span-12 report-pane">
+        <div class="card-h">
+          <div class="card-title bi"><span>报告输出</span><span class="en">Report Output</span></div>
+        </div>
+        <div class="card-b">
+          <div class="quick-actions">
+            <button class="btn" onclick="openChecklist('${o.i}')"><span>检查清单 · ${checklistPass+checklistRetest}/22</span><span>Checklist</span></button>
+            ${DETAIL_CATEGORIES.map(cat=>`<button class="btn" onclick="triggerUpload({type:'detail',id:'${o.i}',category:'${cat.key}'})"><span>导入${esc(cat.zh)}</span><span>${esc(cat.en)}</span></button>`).join("")}
+            <button class="btn warn" onclick="triggerUpload({type:'batchDefect',id:'${o.i}'})"><span>导入缺陷照片</span><span>Import Defect Photos</span></button>
+            <button class="btn primary" onclick="exportReportPDF('${o.i}','zh')"><span>中文 PDF</span><span>Chinese PDF</span></button>
+            <button class="btn primary" onclick="exportReportPDF('${o.i}','en')"><span>英文 PDF</span><span>English PDF</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="card span-12 report-pane">
+        <div class="card-h">
+          <div class="card-title bi"><span>报告信息</span><span class="en">Report Information</span></div><span class="bill-contract">${esc(o.contract||o.i)}</span>
+        </div>
+        <div class="card-b">
+          <div class="info-grid report-info-grid">
+            <div class="info-item"><label class="lbl">${bi("客户","Client")}</label><input class="sel" value="${esc(db.repInfo.client)}" onchange="setRepInfo('${o.i}','client',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("联系人","Attn")}</label><input class="sel" value="${esc(db.repInfo.attn)}" onchange="setRepInfo('${o.i}','attn',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("VIN 号","VIN #")}</label><input class="sel" value="${esc(db.repInfo.vin)}" onchange="setRepInfo('${o.i}','vin',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("检验员","Inspector")}</label><input class="sel" value="${esc(db.repInfo.inspector)}" onchange="setRepInfo('${o.i}','inspector',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("检验日期","Inspection Date")}</label><input class="sel" type="date" value="${esc(db.repInfo.date)}" onchange="setRepInfo('${o.i}','date',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("报告编号","Report No.")}</label><input class="sel" value="${esc(o.i)}" disabled></div>
+            <div class="info-item"><label class="lbl">${bi("检验类型","Inspection Type")}</label><input class="sel" value="${esc(db.repInfo.inspectionType)}" onchange="setRepInfo('${o.i}','inspectionType',this.value)"></div>
+            <div class="info-item full"><label class="lbl">${bi("检验地点","Inspection Site")}</label><input class="sel" value="${esc(db.repInfo.site)}" onchange="setRepInfo('${o.i}','site',this.value)"></div>
+            <div class="info-item full"><label class="lbl">${bi("工厂地点","Location")}</label><input class="sel" value="${esc(db.repInfo.location)}" onchange="setRepInfo('${o.i}','location',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("指示提供","Instruction Provided")}</label><input class="sel" value="${esc(db.repInfo.instruction)}" onchange="setRepInfo('${o.i}','instruction',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("订购数量","Ordered Qty")}</label><input class="sel" value="${esc(db.repInfo.orderedQty)}" onchange="setRepInfo('${o.i}','orderedQty',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("产品尺寸","Product Size")}</label><input class="sel" value="${esc(db.repInfo.productSize)}" onchange="setRepInfo('${o.i}','productSize',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("产品净重","Product N.W")}</label><input class="sel" value="${esc(db.repInfo.productWeight)}" onchange="setRepInfo('${o.i}','productWeight',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("抽样数量","Sample Size")}</label><input class="sel" value="${esc(db.repInfo.sampleSize)}" onchange="setRepInfo('${o.i}','sampleSize',this.value)"></div>
+            <div class="info-item"><label class="lbl">${bi("AQL 等级","AQL Level")}</label><input class="sel" value="${esc(db.repInfo.aqlLevel)}" onchange="setRepInfo('${o.i}','aqlLevel',this.value)"></div>
+            <div class="info-item full"><label class="lbl">${bi("最终结果","Final Result")}</label><input class="sel" value="${esc(db.repInfo.finalResult)}" onchange="setRepInfo('${o.i}','finalResult',this.value)"></div>
+            <div class="info-item full"><label class="lbl">${bi("检验建议","Advice for Today's Inspection")}</label><textarea class="txt" onchange="setRepInfo('${o.i}','advice',this.value)">${esc(db.repInfo.advice)}</textarea></div>
+          </div>
+        </div>
+      </div>
+      <div class="card span-6 report-pane">
+        <div class="card-h">
+          <div class="card-title bi"><span>缺陷列表</span><span class="en">Defect List</span></div>
+          <div class="quick-actions">
+            <label class="checkline"><input type="checkbox" onchange="toggleAllDefects('${o.i}',this.checked)">全选 / All</label>
+            <button class="btn danger" onclick="deleteSelectedDefects('${o.i}')"><span>删除所选</span><span>Delete</span></button>
+          </div>
+        </div>
+        <div class="card-b">
+          <div class="defect-list">${defectHtml}</div>
+        </div>
+      </div>
+      <div class="card span-6 report-pane">
+        <div class="card-h">
+          <div class="card-title bi"><span>细节照片</span><span class="en">Detail Photos</span></div>
+        </div>
+        <div class="card-b">
+          <div class="photo-cat-list">${detailCategoryHtml}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function setRepInfo(id,key,val){ensureDb(id).repInfo[key]=val;saveState();}
+function setCheck(id,key,val){
+  const db=ensureDb(id);
+  db.checks[key]=db.checks[key]===val?null:val;
+  saveState().then(()=>{
+    renderDetail();
+    if(document.getElementById("checklistModal").classList.contains("show")) openChecklist(id);
+  });
+}
+function setCheckNote(id,key,val){ensureDb(id).checkNotes[key]=val;saveState();}
+function openDefectTypeMgr(){
+  renderDefectTypeList();
+  document.getElementById("new-type-zh").value="";
+  document.getElementById("new-type-en").value="";
+  document.getElementById("new-type-err").style.display="none";
+  document.getElementById("defectTypeMgrModal").classList.add("show");
+}
+function closeDefectTypeMgr(){
+  document.getElementById("defectTypeMgrModal").classList.remove("show");
+  refreshDefectTypeSelect(document.getElementById("def-type")?.value);
+}
+function renderDefectTypeList(){
+  const el=document.getElementById("defectTypeList");
+  if(!el) return;
+  const defaults=DEFAULT_DEFECT_TYPES.map((t,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px">
+      <span style="font-weight:600">${esc(t.zh)}</span>
+      <span style="color:#475569">${esc(t.en)}</span>
+      <span style="font-size:10px;color:#94a3b8;padding:2px 6px;background:#e2e8f0;border-radius:4px">默认</span>
+    </div>`).join("");
+  const customs=CUSTOM_TYPES.map((t,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:8px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px">
+      <span style="font-weight:600">${esc(t.zh)}</span>
+      <span style="color:#475569">${esc(t.en)}</span>
+      <button class="btn danger" style="padding:4px 10px;font-size:11px" onclick="deleteDefectType(${i})">删除</button>
+    </div>`).join("");
+  el.innerHTML=`
+    <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px">默认类型 / Default Types (${DEFAULT_DEFECT_TYPES.length})</div>
+    ${defaults}
+    ${CUSTOM_TYPES.length?`<div style="font-size:11px;font-weight:700;color:#2563eb;margin:10px 0 4px">自定义类型 / Custom Types (${CUSTOM_TYPES.length})</div>${customs}`:""}
+  `;
+}
+async function addDefectType(){
+  const zh=document.getElementById("new-type-zh").value.trim();
+  const en=document.getElementById("new-type-en").value.trim();
+  const err=document.getElementById("new-type-err");
+  if(!zh||!en){err.style.display="block";return;}
+  err.style.display="none";
+  // Check duplicate
+  if(allDefectTypes().some(t=>t.zh===zh||t.en.toLowerCase()===en.toLowerCase())){
+    err.textContent="该类型已存在 / This type already exists";err.style.display="block";return;
+  }
+  CUSTOM_TYPES.push({zh,en});
+  await saveState();
+  document.getElementById("new-type-zh").value="";
+  document.getElementById("new-type-en").value="";
+  renderDefectTypeList();
+}
+async function deleteDefectType(idx){
+  if(!confirm(`确认删除 "${CUSTOM_TYPES[idx].zh} / ${CUSTOM_TYPES[idx].en}"？\nDelete this defect type?`)) return;
+  CUSTOM_TYPES.splice(idx,1);
+  await saveState();
+  renderDefectTypeList();
+}
+function openLB(src){document.getElementById("lbImg").src=src;document.getElementById("lightbox").classList.add("show");}
+function closeLB(){document.getElementById("lightbox").classList.remove("show");}
+async function openPhotoId(photoId,fallback=""){
+  const src=photoId?await ensurePhotoLoaded(photoId):fallback;
+  openLB(src||fallback);
+}
+async function openDefectPhoto(orderId,defectId){
+  const defect=getDefect(orderId,defectId);
+  if(!defect) return;
+  if(defect.annotatedPhotoId) return openPhotoId(defect.annotatedPhotoId,getDefectThumb(defect));
+  if(defect.photo?.photoId) return openPhotoId(defect.photo.photoId,getDefectThumb(defect));
+  openLB(resolveUrl(defect.photo));
+}
+async function openDetailPhoto(orderId,index){
+  const ph=(ensureDb(orderId).detailPhotos||[])[index];
+  if(!ph) return;
+  if(ph.photoId) return openPhotoId(ph.photoId,resolveThumb(ph));
+  openLB(resolveUrl(ph));
+}
+function triggerUpload(ctx){
+  if(!ctx.id){alert("请先选择订单 / Please select an order first");return;}
+  uploadCtx=ctx;
+  const input=document.getElementById("fileInput");
+  input.accept=ctx.type==="drawing"?"image/*,.pdf,.xlsx,.xls":"image/*";
+  input.click();
+}
+function fileToData(file,maxSide){
+  return new Promise(resolve=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      if(!file.type.startsWith("image/")){
+        resolve({name:file.name,type:file.type,dataUrl:reader.result,ts:new Date().toISOString()});
+        return;
+      }
+      const img=new Image();
+      img.onload=()=>{
+        const ratio=Math.min(maxSide/img.width,maxSide/img.height,1);
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.round(img.width*ratio);
+        canvas.height=Math.round(img.height*ratio);
+        const c=canvas.getContext("2d");
+        c.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve({name:file.name,type:file.type,dataUrl:canvas.toDataURL("image/jpeg",0.8),width:canvas.width,height:canvas.height,ts:new Date().toISOString()});
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+document.getElementById("fileInput").addEventListener("change",async e=>{
+  const upload=uploadCtx; if(!upload)return;
+  const files=Array.from(e.target.files||[]);
+  if(!files.length) return;
+  const rawItems=await Promise.all(files.map(f=>fileToData(f,1200)));
+  // Save each photo to its own storage key, strip inline dataUrl from DB object
+  const items=await Promise.all(rawItems.map(async item=>{
+    if(!item.dataUrl) return item;
+    const pid=await savePhoto(item.dataUrl);
+    const{dataUrl,...rest}=item;
+    return{...rest,photoId:pid};
+  }));
+  const db=ensureDb(upload.id);
+  if(upload.type==="detail"){
+    const category=normalizeDetailCategory(upload.category);
+    const cat=detailCat(category);
+    const existing=(db.detailPhotos||[]).filter(ph=>normalizeDetailCategory(ph.category)===category).length;
+    db.detailPhotos.push(...items.filter(x=>x.type?.startsWith("image/")).map((ph,idx)=>({
+      ...ph,
+      category,
+      label:normalizeDetailLabel("",category,existing+idx+1)
+    })));
+  }else if(upload.type==="batchDefect"){
+    items.filter(x=>x.type?.startsWith("image/")).forEach((ph,idx)=>{
+      db.defects.unshift({
+        id:uid(),
+        title:`缺陷 ${db.defects.length+idx+1} / Defect ${db.defects.length+idx+1}`,
+        type:"其他 / Other",
+        severity:"中 / Medium",
+        status:"待处理 / Open",
+        location:"",
+        note:"",
+        photo:ph,
+        annotations:[]
+      });
+    });
+  }
+  await saveState();
+  e.target.value="";
+  if(billPage==="report"&&selId===upload.id&&upload.type==="batchDefect"&&db.defects[0]) openDefectModal(upload.id,db.defects[0].id);
+  render();
+});
+function deleteDefect(orderId,defectId){
+  const db=ensureDb(orderId);
+  db.defects=db.defects.filter(d=>d.id!==defectId);
+  saveState().then(renderDetail);
+}
+function toggleAllDefects(orderId,checked){
+  document.querySelectorAll(`.defect-select-${orderId}`).forEach(el=>{el.checked=checked;});
+}
+async function deleteSelectedDefects(orderId){
+  const selected=[...document.querySelectorAll(`.defect-select-${orderId}:checked`)].map(el=>el.value);
+  if(!selected.length){alert("请选择要删除的缺陷 / Please select defects to delete");return;}
+  if(!confirm(`确认删除所选 ${selected.length} 个缺陷？\nDelete ${selected.length} selected defect(s)?`)) return;
+  const db=ensureDb(orderId);
+  const set=new Set(selected);
+  db.defects=db.defects.filter(d=>!set.has(d.id));
+  await saveState();
+  renderDetail();
+}
+function toggleAllDetailPhotos(orderId,category,checked){
+  document.querySelectorAll(`.detail-select-${orderId}-${category}`).forEach(el=>{el.checked=checked;});
+}
+async function deleteSelectedDetailPhotos(orderId,category){
+  const selected=[...document.querySelectorAll(`.detail-select-${orderId}-${category}:checked`)].map(el=>Number(el.value)).filter(Number.isInteger);
+  if(!selected.length){alert("请选择要删除的细节照片 / Please select detail photos to delete");return;}
+  if(!confirm(`确认删除所选 ${selected.length} 张细节照片？\nDelete ${selected.length} selected detail photo(s)?`)) return;
+  const db=ensureDb(orderId);
+  const set=new Set(selected);
+  db.detailPhotos=(db.detailPhotos||[]).filter((_,idx)=>!set.has(idx));
+  await saveState();
+  renderDetail();
+}
+async function deleteDetailPhoto(orderId,index){
+  const db=ensureDb(orderId);
+  db.detailPhotos=(db.detailPhotos||[]).filter((_,idx)=>idx!==index);
+  await saveState();
+  renderDetail();
+}
+function getDefect(orderId,defectId){
+  return ensureDb(orderId).defects.find(d=>d.id===defectId)||null;
+}
+function buildAnnotatedDataUrl(defect,image){
+  if(!defect?.photo) return "";
+  if(!(defect.annotations||[]).length) return defect.photo.dataUrl;
+  const canvas=document.createElement("canvas");
+  canvas.width=defect.photo.width||image?.width||1200;
+  canvas.height=defect.photo.height||image?.height||800;
+  const c=canvas.getContext("2d");
+  if(image) c.drawImage(image,0,0,canvas.width,canvas.height);
+  defect.annotations.forEach((a,index)=>{
+    c.lineWidth=4;
+    c.strokeStyle=a.severity.includes("High")||a.severity.includes("高")?"#dc2626":a.severity.includes("Low")||a.severity.includes("低")?"#16a34a":"#d97706";
+    c.strokeRect(a.rect.x,a.rect.y,a.rect.w,a.rect.h);
+    c.fillStyle=c.strokeStyle;
+    c.fillRect(a.rect.x,Math.max(0,a.rect.y-24),30,24);
+    c.fillStyle="#fff";
+    c.font="bold 14px Segoe UI";
+    c.fillText(String(index+1),a.rect.x+10,Math.max(16,a.rect.y-8));
+  });
+  return canvas.toDataURL("image/jpeg",0.92);
+}
+function getAnnotatedPhoto(defect){
+  if(!defect||!defect.photo) return "";
+  if(defect.annotatedPhotoId&&PHOTO_CACHE[defect.annotatedPhotoId]) return PHOTO_CACHE[defect.annotatedPhotoId];
+  return resolveUrl(defect.photo);
+}
+function getDefectThumb(defect){
+  if(!defect||!defect.photo) return "";
+  if(defect.annotatedPhotoId&&THUMB_CACHE[defect.annotatedPhotoId]) return THUMB_CACHE[defect.annotatedPhotoId];
+  if(defect.annotatedPhotoId&&PHOTO_CACHE[defect.annotatedPhotoId]) return PHOTO_CACHE[defect.annotatedPhotoId];
+  return resolveThumb(defect.photo);
+}
+async function openDefectModal(orderId,defectId){
+  const defect=getDefect(orderId,defectId);
+  if(!defect) return;
+  annotator.orderId=orderId;
+  annotator.defectId=defectId;
+  annotator.tool="rect";
+  annotator.pending=null;
+  annotator.drag=null;
+  annotator.image=new Image();
+  annotator.image.onload=()=>{
+    const canvas=document.getElementById("annoCanvas");
+    canvas.width=annotator.image.width;
+    canvas.height=annotator.image.height;
+    drawAnnotator();
+  };
+  annotator.image.src=defect.photo?.photoId ? await ensurePhotoLoaded(defect.photo.photoId) : resolveUrl(defect.photo);
+  refreshDefectTypeSelect(defect.type||typeValue(allDefectTypes()[0]));
+  document.getElementById("def-type").value=defect.type||"其他 / Other";
+  document.getElementById("def-severity").value=defect.severity||"中 / Medium";
+  document.getElementById("def-status").value=defect.status||"待处理 / Open";
+  document.getElementById("def-location").value=defect.location||"";
+  document.getElementById("def-note").value=defect.note||"";
+  renderAnnoList();
+  renderDefectNav();
+  document.getElementById("defectModal").classList.add("show");
+}
+function closeDefectModal(){document.getElementById("defectModal").classList.remove("show");}
+function setAnnotatorTool(tool){annotator.tool=tool;}
+function renderDefectNav(){
+  const defects=ensureDb(annotator.orderId).defects||[];
+  const idx=defects.findIndex(d=>d.id===annotator.defectId);
+  const el=document.getElementById("defectNavCount");
+  if(el) el.textContent=idx>=0?`${idx+1} / ${defects.length}`:"- / -";
+}
+function applyDefectFormFields(){
+  const defect=getDefect(annotator.orderId,annotator.defectId);
+  if(!defect) return null;
+  defect.type=document.getElementById("def-type").value;
+  defect.title=defect.type;
+  defect.severity=document.getElementById("def-severity").value;
+  defect.status=document.getElementById("def-status").value;
+  defect.location=document.getElementById("def-location").value.trim();
+  defect.note=document.getElementById("def-note").value.trim();
+  return defect;
+}
+async function saveCurrentDefect(){
+  const defect=applyDefectFormFields();
+  if(!defect) return false;
+  if(annotator.pending){
+    defect.annotations.push({
+      label:defect.title||"缺陷框 / Box",
+      severity:defect.severity,
+      rect:{...annotator.pending}
+    });
+    annotator.pending=null;
+  }
+  const url=buildAnnotatedDataUrl(defect,annotator.image);
+  if(url&&(defect.annotations||[]).length){
+    if(defect.annotatedPhotoId){PHOTO_CACHE[defect.annotatedPhotoId]=url;await LOCAL.set(photoKey(defect.annotatedPhotoId),url);const thumb=await makeThumb(url);THUMB_CACHE[defect.annotatedPhotoId]=thumb;await LOCAL.set(thumbKey(defect.annotatedPhotoId),thumb);}
+    else defect.annotatedPhotoId=await savePhoto(url);
+  }else defect.annotatedPhotoId=null;
+  await saveState();
+  return true;
+}
+async function switchDefect(delta){
+  const defects=ensureDb(annotator.orderId).defects||[];
+  if(!defects.length) return;
+  const idx=defects.findIndex(d=>d.id===annotator.defectId);
+  if(idx<0) return;
+  applyDefectFormFields();
+  annotator.pending=null;
+  const next=(idx+delta+defects.length)%defects.length;
+  openDefectModal(annotator.orderId,defects[next].id);
+  saveState();
+}
+function renderAnnoList(){
+  const defect=getDefect(annotator.orderId,annotator.defectId);
+  const list=document.getElementById("annoList");
+  if(!defect){list.innerHTML="";return;}
+  list.innerHTML=(defect.annotations||[]).length?defect.annotations.map((a,i)=>`
+    <div class="anno-item">
+      <div><strong>${i+1}. ${esc(defect.type||a.label||"缺陷框 / Box")}</strong></div>
+      <div class="small muted">${esc(a.severity)}</div>
+      <div class="small muted">${Math.round(a.rect.w)} x ${Math.round(a.rect.h)}</div>
+    </div>
+  `).join(""):`<div class="muted">当前没有框选。拖拽图片即可添加标注框。<br>No boxes yet. Drag on the image to add annotation boxes.</div>`;
+}
+function drawAnnotator(){
+  const canvas=document.getElementById("annoCanvas");
+  const c=canvas.getContext("2d");
+  const defect=getDefect(annotator.orderId,annotator.defectId);
+  if(!annotator.image||!defect) return;
+  c.clearRect(0,0,canvas.width,canvas.height);
+  c.drawImage(annotator.image,0,0,canvas.width,canvas.height);
+  (defect.annotations||[]).forEach((a,i)=>drawRect(c,a.rect,i+1,a.severity,false));
+  if(annotator.pending) drawRect(c,annotator.pending,"?",document.getElementById("def-severity").value,true);
+}
+function drawRect(c,rect,label,severity,dashed){
+  const color=severity.includes("High")||severity.includes("高")?"#dc2626":severity.includes("Low")||severity.includes("低")?"#16a34a":"#d97706";
+  c.save();
+  c.lineWidth=4;
+  c.strokeStyle=color;
+  if(dashed) c.setLineDash([10,8]);
+  c.strokeRect(rect.x,rect.y,rect.w,rect.h);
+  c.fillStyle=color;
+  c.fillRect(rect.x,Math.max(0,rect.y-26),34,26);
+  c.fillStyle="#fff";
+  c.font="bold 15px Segoe UI";
+  c.fillText(String(label),rect.x+11,Math.max(17,rect.y-8));
+  c.restore();
+}
+function pt(evt){
+  const canvas=document.getElementById("annoCanvas");
+  const r=canvas.getBoundingClientRect();
+  return {x:(evt.clientX-r.left)*(canvas.width/r.width),y:(evt.clientY-r.top)*(canvas.height/r.height)};
+}
+function norm(a,b){return{x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)};}
+const annoCanvas=document.getElementById("annoCanvas");
+annoCanvas.addEventListener("pointerdown",e=>{
+  if(annotator.tool!=="rect") return;
+  annotator.drag=pt(e);
+  annotator.pending={x:annotator.drag.x,y:annotator.drag.y,w:0,h:0};
+});
+annoCanvas.addEventListener("pointermove",e=>{
+  if(!annotator.drag||annotator.tool!=="rect") return;
+  annotator.pending=norm(annotator.drag,pt(e));
+  drawAnnotator();
+});
+window.addEventListener("pointerup",()=>{
+  if(!annotator.drag) return;
+  annotator.drag=null;
+  if(annotator.pending&&(annotator.pending.w<12||annotator.pending.h<12)) annotator.pending=null;
+  drawAnnotator();
+});
+document.getElementById("undoAnnoBtn").addEventListener("click",async()=>{
+  const defect=getDefect(annotator.orderId,annotator.defectId);
+  if(!defect||!(defect.annotations||[]).length) return;
+  defect.annotations.pop();
+  const url=buildAnnotatedDataUrl(defect,annotator.image);
+  if(url&&defect.annotations.length){
+    if(defect.annotatedPhotoId){PHOTO_CACHE[defect.annotatedPhotoId]=url;await LOCAL.set(photoKey(defect.annotatedPhotoId),url);const thumb=await makeThumb(url);THUMB_CACHE[defect.annotatedPhotoId]=thumb;await LOCAL.set(thumbKey(defect.annotatedPhotoId),thumb);}
+    else defect.annotatedPhotoId=await savePhoto(url);
+  }else defect.annotatedPhotoId=null;
+  await saveState();
+  renderAnnoList();drawAnnotator();renderDetail();
+});
+document.getElementById("clearAnnoBtn").addEventListener("click",async()=>{
+  const defect=getDefect(annotator.orderId,annotator.defectId);
+  if(!defect) return;
+  defect.annotations=[];
+  annotator.pending=null;
+  defect.annotatedPhotoId=null;
+  await saveState();
+  renderAnnoList();drawAnnotator();renderDetail();
+});
+document.getElementById("saveDefectBtn").addEventListener("click",async()=>{
+  await saveCurrentDefect();
+  renderAnnoList();
+  drawAnnotator();
+  renderDefectNav();
+  renderDetail();
+});
+function summarizeDefectsByType(defects){
+  const map=new Map();
+  defects.forEach(d=>{
+    const key=(d.type||"其他 / Other").trim();
+    if(!map.has(key)) map.set(key,{type:key,count:0,items:[]});
+    const entry=map.get(key);
+    entry.count++;
+    entry.items.push(d);
+  });
+  return Array.from(map.values()).sort((a,b)=>b.count-a.count);
+}
+function renderReport(orderId,lang="zh"){
+  const o=allOrders().find(x=>x.i===orderId);
+  if(!o) return "";
+  const db=ensureDb(orderId);
+  const repInfo=db.repInfo||{};
+  const detailPhotos=collectDetailPhotos(db);
+  const isZh=lang==="zh";
+  const lx=(value,fallback="")=>localizedText(value,isZh,fallback);
+  const cleanLabel=(value,fallback="")=>{
+    const s=String(lx(value,fallback)||fallback||"").trim();
+    if(!s) return "";
+    const parts=s.split(/\s*\/\s*/).filter(Boolean);
+    if(parts.length>=2){
+      return isZh ? parts[0].trim() : parts[parts.length-1].trim();
+    }
+    return s;
+  };
+  const t={
+    reportTitle:isZh?"工厂检验与缺陷报告":"Factory Inspection & Defect Report",
+    reportSub:isZh?"执行摘要 · 缺陷照片":"Executive Summary · Defect Photos",
+    reportNo:isZh?"报告编号":"Report No.",
+    client:isZh?"客户":"Client",
+    attn:isZh?"联系人":"Attn",
+    date:isZh?"检验日期":"Inspection Date",
+    inspector:isZh?"检验员":"Inspector",
+    order:isZh?"订单":"Order",
+    product:isZh?"产品":"Product",
+    defects:isZh?"缺陷总数":"Total Defects",
+    result:isZh?"检验结果":"Inspection Result",
+    advice:isZh?"今日验货建议":"Inspection Advice",
+    location:isZh?"工厂地点":"Location",
+    site:isZh?"检验地点":"Inspection Site",
+    inspectionType:isZh?"检验类型":"Inspection Type",
+    instruction:isZh?"指示提供":"Instruction Provided",
+    qty:isZh?"订购数量":"Ordered Quantity",
+    vin:isZh?"VIN号":"VIN",
+    productCheck:isZh?"产品检查":"Product Check",
+    itemNo:isZh?"项目编号":"Item No.",
+    productSize:isZh?"产品尺寸":"Product Size",
+    productWeight:isZh?"产品净重":"Product N.W.",
+    sampleSize:isZh?"抽样数量":"Sample Size",
+    aqlResult:isZh?"AQL / 结果":"AQL / Result",
+    defectSummary:isZh?"缺陷汇总":"Defect Summary",
+    defectDetail:isZh?"缺陷明细":"Defect Detail",
+    defectPhotos:isZh?"缺陷照片证据":"Defect Photo Evidence",
+    detailPhotos:isZh?"产品细节照片":"Product Detail Photos",
+    type:isZh?"缺陷类型":"Defect Type",
+    count:isZh?"数量":"Count",
+    total:isZh?"合计":"Total",
+    severity:isZh?"等级":"Severity",
+    status:isZh?"状态":"Status",
+    locationCol:isZh?"位置":"Location",
+    note:isZh?"说明":"Note"
+  };
+  const defects=db.defects||[];
+  const typeGroups=summarizeDefectsByType(defects).map(g=>({...g,displayType:cleanLabel(g.type,isZh?"其他":"Other")}));
+  const totalDefects=defects.length;
+  const highCount=defects.filter(d=>/高|High/i.test(d.severity||"")).length;
+  const mediumCount=defects.filter(d=>/中|Medium/i.test(d.severity||"")).length;
+  const openCount=defects.filter(d=>!/关闭|Closed/i.test(d.status||"")).length;
+  const topGroup=typeGroups[0]||{displayType:"-",count:0,items:[]};
+  const maxCount=Math.max(1,...typeGroups.map(g=>g.count));
+  const top6=typeGroups.slice(0,6);
+  const advice=lx(repInfo.advice||"").trim();
+  const result=lx(repInfo.finalResult,"Pending")||"Pending";
+  const sevClass=(s)=>{
+    const raw=String(s||"");
+    if(/高|High/i.test(raw)) return "high";
+    if(/低|Low/i.test(raw)) return "low";
+    return "medium";
+  };
+  const statusClass=(s)=>{
+    const raw=String(s||"");
+    if(/pass|通过|closed|已关闭/i.test(raw)) return "pass";
+    if(/retest|复检|progress|整改/i.test(raw)) return "retest";
+    return "medium";
+  };
+  const imgForDefect=(d)=>getAnnotatedPhoto(d)||"";
+  const colorFor=(i)=>["#ef4444","#f97316","#f59e0b","#2563eb","#475569","#22c55e"][i%6];
+  const metaItems=[
+    [t.client,lx(repInfo.client)||DEFAULT_CLIENT],
+    [t.attn,lx(repInfo.attn)||DEFAULT_ATTN],
+    [t.order,o.i],
+    [t.product,o.customBill?o.p:lx(o.p)],
+    [t.date,lx(repInfo.date)],
+    [t.inspector,lx(repInfo.inspector)],
+    [t.location,lx(repInfo.location)],
+    [t.site,lx(repInfo.site)]
+  ];
+  const coverPage=`
+    <div class="rep-page">
+      <div class="pro-cover-head">
+        <div class="pro-brand-row">
+          <div class="pro-title-wrap">
+            <div class="pro-logo">EC</div>
+            <div>
+              <div class="pro-title">${t.reportTitle}</div>
+              <div class="pro-subtitle">${t.reportSub}</div>
+              <div class="pro-meta-line">${t.reportNo}: ${esc(o.i)} · ${esc(lx(repInfo.date))} · ${esc(lx(repInfo.location))}</div>
+            </div>
+          </div>
+          <div class="pro-result">${t.result}: ${esc(result)}</div>
+        </div>
+      </div>
+      <div class="pro-meta-grid">
+        ${metaItems.map(([k,v])=>`<div class="pro-meta-item"><div class="pro-k">${esc(k)}</div><div class="pro-v">${esc(v)}</div></div>`).join("")}
+      </div>
+      <table class="pro-table">
+        <thead><tr><th>${t.itemNo}</th><th>${t.productSize}</th><th>${t.productWeight}</th><th>${t.sampleSize}</th><th>${t.aqlResult}</th></tr></thead>
+        <tbody><tr>
+          <td>${esc(o.i)}</td>
+          <td>${esc(lx(repInfo.productSize))}</td>
+          <td>${esc(lx(repInfo.productWeight))}</td>
+          <td>${esc(lx(repInfo.sampleSize))}</td>
+          <td>${esc(lx(repInfo.aqlLevel))} / ${esc(result)}</td>
+        </tr></tbody>
+      </table>
+      <div class="pro-kpi-grid">
+        <div class="pro-kpi"><div class="pro-kpi-label">${t.defects}</div><div class="pro-kpi-num">${totalDefects}</div><div class="pro-kpi-sub">${isZh?"现场记录缺陷项":"Recorded defect items"}</div></div>
+        <div class="pro-kpi"><div class="pro-kpi-label">${isZh?"主要问题":"Top Issue"}</div><div class="pro-kpi-num">${topGroup.count}</div><div class="pro-kpi-sub">${esc(topGroup.displayType||"-")}</div></div>
+        <div class="pro-kpi"><div class="pro-kpi-label">${isZh?"中/高等级":"Medium / High"}</div><div class="pro-kpi-num">${mediumCount+highCount}</div><div class="pro-kpi-sub">${isZh?"需要整改或复检":"Need repair / retest"}</div></div>
+        <div class="pro-kpi"><div class="pro-kpi-label">${isZh?"未关闭":"Open Items"}</div><div class="pro-kpi-num">${openCount}</div><div class="pro-kpi-sub">${isZh?"当前待处理项目":"Currently open items"}</div></div>
+      </div>
+      <div class="pro-cover-advice-only">
+        <div class="pro-box">
+          <h2>${t.advice}</h2>
+          <div class="pro-advice">${advice?esc(advice).replace(/\n/g,"<br>"):(isZh?"暂无建议":"No advice entered")}</div>
+          <div style="height:4mm"></div>
+          <table class="pro-table">
+            <tbody>
+              <tr><td><b>${t.inspectionType}</b></td><td>${esc(lx(repInfo.inspectionType))}</td></tr>
+              <tr><td><b>${t.instruction}</b></td><td>${esc(lx(repInfo.instruction))}</td></tr>
+              <tr><td><b>${t.qty}</b></td><td>${esc(lx(repInfo.orderedQty))}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+  const productPage=`
+    <div class="rep-page">
+      <div class="pro-section-head">
+        <div class="pro-section-title">${t.productCheck}</div>
+        <div class="pro-section-sub">${esc(o.i)} · ${esc(lx(o.p))}</div>
+      </div>
+      <div class="pro-band"><span></span><span></span><span></span><span></span></div>
+      <div class="pro-two-col">
+        <div class="pro-box">
+          <h2>${t.defectSummary}</h2>
+          <table class="pro-table">
+            <thead><tr><th>#</th><th>${t.type}</th><th style="text-align:center">${t.count}</th></tr></thead>
+            <tbody>
+              ${typeGroups.length?typeGroups.map((g,i)=>`<tr><td>${i+1}</td><td>${esc(g.displayType)}</td><td style="text-align:center;font-weight:900">${g.count}</td></tr>`).join(""):`<tr><td colspan="3">${isZh?"无缺陷":"No defects"}</td></tr>`}
+              ${typeGroups.length?`<tr class="pro-total-row"><td colspan="2" style="text-align:right">${t.total}</td><td style="text-align:center">${totalDefects}</td></tr>`:""}
+            </tbody>
+          </table>
+        </div>
+        <div class="pro-box">
+          <h2>${isZh?"缺陷概览图":"Overview Photos"}</h2>
+          <div class="pro-overview-grid">
+            ${typeGroups.slice(0,6).map(g=>{
+              const first=g.items.find(d=>imgForDefect(d));
+              return first?`<div class="pro-overview-card"><img src="${imgForDefect(first)}"><div>${esc(g.displayType)} · ${g.count}</div></div>`:"";
+            }).join("") || `<div class="pro-empty">${isZh?"暂无缺陷照片":"No defect photos"}</div>`}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  const detailPage=`
+    <div class="rep-page">
+      <div class="pro-section-head">
+        <div class="pro-section-title">${t.defectDetail}</div>
+        <div class="pro-section-sub">${esc(o.i)} · ${totalDefects} ${t.defects}</div>
+      </div>
+      <div class="pro-band"><span></span><span></span><span></span><span></span></div>
+      <div class="pro-kpi-grid">
+        <div class="pro-kpi"><div class="pro-kpi-label">${t.defects}</div><div class="pro-kpi-num">${totalDefects}</div><div class="pro-kpi-sub">${isZh?"全部缺陷":"All defects"}</div></div>
+        <div class="pro-kpi"><div class="pro-kpi-label">${isZh?"缺陷类别":"Categories"}</div><div class="pro-kpi-num">${typeGroups.length}</div><div class="pro-kpi-sub">${isZh?"按类型汇总":"Grouped by type"}</div></div>
+        <div class="pro-kpi"><div class="pro-kpi-label">${isZh?"中/高等级":"Medium / High"}</div><div class="pro-kpi-num">${mediumCount+highCount}</div><div class="pro-kpi-sub">${isZh?"建议整改复检":"Repair / retest"}</div></div>
+        <div class="pro-kpi"><div class="pro-kpi-label">${isZh?"未关闭":"Open"}</div><div class="pro-kpi-num">${openCount}</div><div class="pro-kpi-sub">${isZh?"待处理项目":"Open items"}</div></div>
+      </div>
+      <div class="pro-defect-summary-grid">
+        ${typeGroups.slice(0,9).map((g,i)=>{
+          const nums=g.items.map(d=>defects.indexOf(d)+1).filter(n=>n>0).join(", ");
+          return `<div class="pro-defect-summary-card">
+            <div class="name">${esc(g.displayType)}</div>
+            <div class="count">${g.count}</div>
+            <div class="meta">${isZh?"编号":"IDs"}: ${esc(nums || "-")}</div>
+          </div>`;
+        }).join("") || `<div class="pro-empty">${isZh?"无缺陷记录":"No defect records"}</div>`}
+      </div>
+      <div class="pro-defect-index">
+        <h2>${isZh?"缺陷编号索引":"Defect ID Index"}</h2>
+        <div class="pro-chip-cloud">
+          ${defects.map((d,i)=>`
+            <span class="pro-index-chip">
+              <span class="pro-index-no">D-${String(i+1).padStart(3,"0")}</span>
+              ${esc(cleanLabel(d.type||d.title,isZh?"缺陷":"Defect"))}
+              <span class="pro-chip ${sevClass(d.severity)}">${esc(lx(d.severity,"Medium"))}</span>
+            </span>
+          `).join("") || `<span style="color:#94a3b8">${isZh?"无缺陷":"No defects"}</span>`}
+        </div>
+      </div>
+      <div class="pro-defect-note">
+        ${isZh
+          ? "说明：本页仅保留缺陷类型汇总和编号索引，详细照片与备注请见后续 Defect Photo Evidence 页面。"
+          : "Note: This page keeps only the category summary and defect ID index. See the following Defect Photo Evidence pages for photos and remarks."}
+      </div>
+    </div>`;
+  const defectPhotoPages=typeGroups.map(g=>{
+    const pages=chunk(g.items,4);
+    return pages.map(items=>{
+      const cards=items.map(d=>{
+        const globalIndex=defects.indexOf(d)+1;
+        const photoSrc=imgForDefect(d);
+        const photoHtml=photoSrc ? '<img src="'+photoSrc+'" alt="">' : '<div class="pro-empty">'+(isZh?"无图片":"No image")+'</div>';
+        return `<div class="pro-photo-card">
+          <div class="pro-photo-frame">${photoHtml}</div>
+          <div class="pro-photo-cap">
+            <span class="pro-photo-code">D-${String(globalIndex).padStart(3,"0")}</span>
+            · ${esc(cleanLabel(d.type||d.title,isZh?"缺陷":"Defect"))}
+            · <span class="pro-chip ${sevClass(d.severity)}">${esc(lx(d.severity,"Medium"))}</span><br>
+            ${t.locationCol}: ${esc(lx(d.location||"-"))} · ${t.note}: ${esc(lx(d.note||"-"))}
+          </div>
+        </div>`;
+      }).join("");
+      return `<div class="rep-page">
+        <div class="pro-section-head no-sub">
+          <div class="pro-section-title">${t.defectPhotos}</div>
+        </div>
+        <div class="pro-band"><span></span><span></span><span></span><span></span></div>
+        <div class="pro-photo-grid">${cards}</div>
+      </div>`;
+    }).join("");
+  }).join("");
+  const detailPhotoGroups=DETAIL_CATEGORIES.map(cat=>[
+    isZh?cat.zh:cat.en,
+    detailPhotos.filter(ph=>ph.categoryKey===cat.key)
+  ]).filter(([,items])=>items.length);
+  const detailPhotoPages=detailPhotoGroups.map(([groupName,items])=>{
+    const pages=chunk(items,6);
+    return pages.map(group=>{
+      const cards=group.map((ph,idx)=>{
+        const photoHtml=ph.dataUrl ? '<img src="'+ph.dataUrl+'" alt="">' : '<div class="pro-empty">'+(isZh?"无图片":"No image")+'</div>';
+        return `<div class="pro-photo-card">
+          <div class="pro-photo-frame">${photoHtml}</div>
+          <div class="pro-photo-cap">${esc(localizedDetailLabel(ph,isZh,idx+1))}</div>
+        </div>`;
+      }).join("");
+      return `<div class="rep-page">
+        <div class="pro-section-head">
+          <div class="pro-section-title">${t.detailPhotos}</div>
+          <div class="pro-section-sub">${esc(groupName)}</div>
+        </div>
+        <div class="pro-band"><span></span><span></span><span></span><span></span></div>
+        <div class="pro-photo-grid six">${cards}</div>
+      </div>`;
+    }).join("");
+  }).join("");
+  return [
+    coverPage,
+    productPage,
+    defectPhotoPages,
+    detailPhotoPages
+  ].join("");
+}
+let reportExporting=false;
+function showExportProgress(title,detail=""){
+  const box=document.getElementById("exportProgress");
+  if(!box) return;
+  document.getElementById("exportProgressTitle").textContent=title;
+  document.getElementById("exportProgressDetail").textContent=detail;
+  box.classList.add("show");
+}
+function updateExportProgress(title,detail=""){
+  const titleEl=document.getElementById("exportProgressTitle");
+  const detailEl=document.getElementById("exportProgressDetail");
+  if(titleEl) titleEl.textContent=title;
+  if(detailEl) detailEl.textContent=detail;
+}
+function hideExportProgress(){
+  document.getElementById("exportProgress")?.classList.remove("show");
+}
+function withExportTimeout(promise,timeoutMs,label){
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error(`${label} timeout`)),timeoutMs);
+    Promise.resolve(promise).then(
+      value=>{clearTimeout(timer);resolve(value);},
+      error=>{clearTimeout(timer);reject(error);}
+    );
+  });
+}
+async function decodeReportImage(img){
+  if(!img.complete){
+    await new Promise((resolve,reject)=>{
+      const onLoad=()=>{cleanup();resolve();};
+      const onError=()=>{cleanup();reject(new Error("image load failed"));};
+      const cleanup=()=>{
+        img.removeEventListener("load",onLoad);
+        img.removeEventListener("error",onError);
+      };
+      img.addEventListener("load",onLoad,{once:true});
+      img.addEventListener("error",onError,{once:true});
+    });
+  }
+  if(!img.naturalWidth) throw new Error("empty image");
+  if(typeof img.decode==="function") await img.decode();
+}
+async function waitForReportAssets(container){
+  let fontsReady=true;
+  if(document.fonts?.ready){
+    try{
+      updateExportProgress("正在加载字体 / Loading fonts","正在准备打印字体 / Preparing print fonts");
+      await withExportTimeout(document.fonts.ready,8000,"font loading");
+    }catch(e){fontsReady=false;}
+  }
+  const images=Array.from(container.querySelectorAll("img"));
+  let completed=0;
+  updateExportProgress(
+    "正在加载报告图片 / Loading report images",
+    images.length?`0 / ${images.length}`:"报告没有图片 / No report images"
+  );
+  const results=await Promise.allSettled(images.map(img=>
+    withExportTimeout(decodeReportImage(img),15000,"image loading").finally(()=>{
+      completed++;
+      updateExportProgress(
+        "正在加载报告图片 / Loading report images",
+        `${completed} / ${images.length}`
+      );
+    })
+  ));
+  return {
+    total:images.length,
+    failed:results.filter(item=>item.status==="rejected").length,
+    fontsReady
+  };
+}
+function isClosedDefect(defect){
+  return /关闭|Closed/i.test(String(defect?.status||""));
+}
+function isHighDefect(defect){
+  return /高|High/i.test(String(defect?.severity||""));
+}
+function resultKind(value){
+  const raw=String(value||"").trim();
+  if(/\bfail(?:ed)?\b|不通过|不合格|reject(?:ed)?/i.test(raw)) return "fail";
+  if(/\bpass(?:ed)?\b|通过|合格|accepted|approved/i.test(raw)) return "pass";
+  return "pending";
+}
+async function buildExportPreflight(orderId){
+  const db=ensureDb(orderId);
+  const repInfo=db.repInfo||{};
+  await loadOrderFullPhotos(orderId);
+  const requiredFields=[
+    ["VIN / VIN",repInfo.vin],
+    ["检验日期 / Inspection Date",repInfo.date],
+    ["产品尺寸 / Product Size",repInfo.productSize],
+    ["产品净重 / Product N.W.",repInfo.productWeight]
+  ];
+  const missingFields=requiredFields.filter(([,value])=>!String(value||"").trim()||value==="-").map(([label])=>label);
+  const photoIds=collectOrderPhotoIds(db);
+  const missingPhotoIds=photoIds.filter(id=>!PHOTO_CACHE[id]&&!THUMB_CACHE[id]);
+  const defects=db.defects||[];
+  const openDefects=defects.filter(defect=>!isClosedDefect(defect));
+  const highOpenDefects=openDefects.filter(isHighDefect);
+  const checks=db.checks||{};
+  const completedChecks=CHECKLIST.filter(item=>checks[item.en]==="pass"||checks[item.en]==="recheck");
+  const missingChecks=CHECKLIST.filter(item=>checks[item.en]!=="pass"&&checks[item.en]!=="recheck");
+  const recheckCount=CHECKLIST.filter(item=>checks[item.en]==="recheck").length;
+  const finalResult=resultKind(repInfo.finalResult);
+  const blockers=[];
+  const warnings=[];
+  if(finalResult==="pass"&&openDefects.length){
+    blockers.push(`最终结果为通过，但仍有 ${openDefects.length} 个未关闭缺陷 / Result is Pass but ${openDefects.length} defect(s) remain open`);
+  }
+  if(finalResult==="pass"&&recheckCount){
+    blockers.push(`最终结果为通过，但检查清单仍有 ${recheckCount} 项需要复检 / Result is Pass but ${recheckCount} checklist item(s) require retest`);
+  }
+  if(missingFields.length){
+    warnings.push(`必填信息缺失：${missingFields.join("、")}`);
+  }
+  if(missingPhotoIds.length){
+    warnings.push(`发现 ${missingPhotoIds.length} 张丢失图片 / ${missingPhotoIds.length} image(s) are missing`);
+  }
+  if(highOpenDefects.length&&finalResult!=="pass"){
+    warnings.push(`仍有 ${highOpenDefects.length} 个高等级缺陷未关闭 / ${highOpenDefects.length} high-severity defect(s) remain open`);
+  }
+  if(missingChecks.length){
+    warnings.push(`检查清单未完成：${completedChecks.length}/${CHECKLIST.length}，尚缺 ${missingChecks.length} 项 / Checklist incomplete`);
+  }
+  if(finalResult==="pending"){
+    warnings.push("最终结果仍为 Pending / Final result is still Pending");
+  }
+  if(finalResult==="fail"&&!defects.length&&!recheckCount){
+    warnings.push("最终结果为 Fail，但没有缺陷或复检记录 / Result is Fail but no defect or retest item is recorded");
+  }
+  return {blockers,warnings,missingPhotoIds,highOpenDefects,missingChecks};
+}
+function formatPreflightMessage(title,items,footer=""){
+  return `${title}\n\n${items.map((item,index)=>`${index+1}. ${item}`).join("\n")}${footer?`\n\n${footer}`:""}`;
+}
+async function exportReportPDF(orderId,lang="zh"){
+  if(!orderId) return;
+  if(reportExporting){
+    alert("报告正在生成，请稍候 / Report export is already in progress");
+    return;
+  }
+  reportExporting=true;
+  const container=document.getElementById("report-container");
+  const previousTitle=document.title;
+  try{
+    showExportProgress(
+      "正在执行导出前检查 / Running preflight checks",
+      "正在核对报告资料与图片 / Checking report data and images"
+    );
+    const preflight=await buildExportPreflight(orderId);
+    hideExportProgress();
+    if(preflight.blockers.length){
+      alert(formatPreflightMessage(
+        "报告存在状态冲突，已停止导出 / Export blocked due to conflicting report status",
+        preflight.blockers,
+        "请修正最终结果、关闭缺陷或完成复检后再导出。\nPlease resolve these conflicts before exporting."
+      ));
+      return;
+    }
+    if(preflight.warnings.length){
+      const proceed=confirm(formatPreflightMessage(
+        "导出前检查发现以下问题 / Preflight warnings",
+        preflight.warnings,
+        "仍要继续导出吗？ / Continue exporting?"
+      ));
+      if(!proceed) return;
+    }
+    showExportProgress(
+      "正在生成报告 / Generating report",
+      "正在排版报告页面 / Building report pages"
+    );
+    container.innerHTML=renderReport(orderId,lang);
+    const assets=await waitForReportAssets(container);
+    hideExportProgress();
+    const assetWarnings=[];
+    if(!assets.fontsReady) assetWarnings.push("打印字体加载超时 / Print fonts timed out");
+    if(assets.failed) assetWarnings.push(`${assets.failed}/${assets.total} 张报告图片加载失败 / report image(s) failed to load`);
+    if(assetWarnings.length){
+      const proceed=confirm(formatPreflightMessage(
+        "报告资源未完全就绪 / Some report assets are not ready",
+        assetWarnings,
+        "继续打印可能出现空白图片。仍要继续吗？\nBlank images may appear. Continue?"
+      ));
+      if(!proceed){container.innerHTML="";return;}
+    }
+    document.title=`BILL-${orderId}-${lang==="zh"?"zh":"en"}-pro-inspection-report`;
+    let cleaned=false;
+    const cleanup=()=>{
+      if(cleaned) return;
+      cleaned=true;
+      document.title=previousTitle;
+      container.innerHTML="";
+      window.removeEventListener("afterprint",cleanup);
+    };
+    window.addEventListener("afterprint",cleanup,{once:true});
+    setTimeout(cleanup,120000);
+    window.print();
+  }catch(e){
+    console.error("Report export failed:",e);
+    container.innerHTML="";
+    document.title=previousTitle;
+    alert("报告生成失败，请重试 / Report generation failed. Please try again.");
+  }finally{
+    hideExportProgress();
+    reportExporting=false;
+  }
+}
+// Render immediately so a slow or unavailable database can never leave a blank screen.
+(function renderInitialShell(){
+  try{
+    const first=allOrders()[0];
+    if(first) selId=first.i;
+    render();
+  }catch(e){
+    console.error("Initial render error:",e);
+    document.getElementById("detail").innerHTML=`
+      <div class="empty">
+        页面初始化失败，请刷新重试<br>
+        Initial display failed. Please refresh.
+      </div>`;
+  }
+})();
+const initialLoadPromise=(async function init(){
+  try{
+    await loadState();
+    refreshDefectTypeSelect();
+
+    const first=allOrders()[0];
+    if(first&&!allOrders().some(order=>order.i===selId)) selId=first.i;
+  }catch(e){
+    console.error("Init error:",e);
+    setConnStatus('local');
+  }
+  await billRoute();
+})();
+</script>
+</body>
+</html>
