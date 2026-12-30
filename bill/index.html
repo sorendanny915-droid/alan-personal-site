@@ -1014,6 +1014,28 @@ button.pk-launch{display:flex;align-items:center;gap:9px;background:#122636;colo
 }
 @media print{#pick,.pk-launch{display:none!important}}
 .pk-saved{grid-column:1/-1;padding:10px 14px;color:#126746;background:#e8fbf1;border:1px solid #adddc9;border-radius:9px}
+#bc-dialog{margin:auto;border:1px solid #cbd8eb;border-radius:16px;width:min(480px,94vw);max-height:90dvh;padding:22px;background:white;color:#152844;box-shadow:0 20px 64px #10204230;font-size:14px;line-height:1.6;overflow:auto}
+#bc-dialog::backdrop{background:rgba(15,30,56,.42)}
+#bc-dialog [hidden]{display:none!important}
+#bc-dialog .bc-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#bc-dialog h2{font-size:21px;margin:0}
+#bc-identity,#bc-dialog .bc-help{color:#536684;font-size:13px;margin:12px 0;overflow-wrap:anywhere}
+#bc-dialog .bc-help{margin-bottom:0}
+#bc-login{display:grid;gap:12px}
+#bc-login label{font-weight:600;display:grid;gap:4px}
+#bc-login input{width:100%;border:1px solid #bbcbe3;padding:10px;border-radius:7px;font:inherit;font-weight:400;background:white;color:#182945;box-sizing:border-box}
+#bc-dialog button{padding:9px 14px}
+#bc-dialog button:disabled{cursor:wait;opacity:.65}
+#bc-status{border-radius:9px;padding:11px 13px;margin:12px 0 16px;background:#eff5ff;color:#224f8c}
+#bc-status[data-level=ok],#hdr #bc-open[data-level=ok]{background:#e7f8ef;color:#13603c;border-color:#a1dbbf}
+#bc-status[data-level=warn],#hdr #bc-open[data-level=warn]{background:#fff4dd;color:#8d4c00;border-color:#f5d49b}
+#bc-issues{padding-left:20px;overflow-wrap:anywhere;color:#883f09}
+#bc-issues li{margin-top:10px}
+#bc-issues button{margin:4px}
+#hdr #bc-open{color:#254d94;background:#f0f6ff;border-color:#c7daf7}
+@media(max-width:1310px){#hdr{flex-wrap:wrap;gap:14px}#hdr .bill-pick{order:3;flex:1 0 100%}#hdr .bill-pick select{max-width:none}}
+@media(max-width:740px){#hdr .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:6px}#hdr .actions .btn{padding:0 6px;font-size:13px}}
+@media print{#bc-dialog,#bc-dialog::backdrop{display:none!important}}
 </style>
 </head>
 <body>
@@ -1134,6 +1156,20 @@ button.pk-launch{display:flex;align-items:center;gap:9px;background:#122636;colo
 <div class="lightbox" id="lightbox" onclick="closeLB()">
   <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
 </div>
+<dialog id="bc-dialog" aria-labelledby="bc-title">
+  <div class="bc-head"><h2 id="bc-title">BILL 云同步</h2><button id="bc-close" class="btn" type="button">关闭</button></div>
+  <p id="bc-identity"></p>
+  <div id="bc-status" role="status"></div>
+  <form id="bc-login">
+    <label>项目发布密钥<input type="password" autocomplete="off" id="bc-key" required placeholder="sb_publishable_…（请勿输入管理密钥）"></label>
+    <label>登录邮箱<input type="email" autocomplete="username" id="bc-email" required></label>
+    <label>密码<input type="password" autocomplete="current-password" id="bc-password" required></label>
+    <button type="submit" class="btn primary" id="bc-submit">登录并验证权限</button>
+  </form>
+  <div id="bc-controls" hidden><button class="btn primary" id="bc-sync" type="button">首次同步</button> <button class="btn" id="bc-logout" type="button">退出账号</button></div>
+  <ul id="bc-issues"></ul>
+  <p class="bc-help">确认同步后，本页的修改会自动上传。换电脑后，登录同一账号并点击同步，打开订单即可下载私有照片。<br>刷新后需重新登录，退出后本机副本仍会保留。请只在个人设备上使用，并定期备份。</p>
+</dialog>
 <dialog id="pick" aria-labelledby="pk-title">
   <div class="pk-shell">
     <header class="pk-top">
@@ -1157,7 +1193,7 @@ button.pk-launch{display:flex;align-items:center;gap:9px;background:#122636;colo
           <h2>把这批验货照片拖到这里</h2>
           <p>无需提前分文件夹，车外、车内、尺寸和缺陷一起选。</p>
           <button data-act="add" class="pk-cta"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg></i>选择照片</button>
-          <div class="pk-hint">按文件名自然排序 · 照片保存在本机浏览器</div>
+          <div class="pk-hint">按文件名自然排序 · 确认导入后才会保存照片</div>
         </div>
       </section>
       <section id="pk-library" aria-label="本批照片">
@@ -1384,6 +1420,8 @@ async function v29ImportProjectBackup(file){
     for(const [id,data] of Object.entries(thumbs)){
       if(data){THUMB_CACHE[id]=data;await LOCAL.set(thumbKey(id),data);await v29IdbSet(V29_THUMB_STORE,id,data);}
     }
+    BillCloud.changed(orderId);
+    if(Array.isArray(payload.customTypes))BillCloud.changed('@types');
     await selectOrder(orderId);
     alert("导入完成 / Backup imported");
   }catch(e){
@@ -1547,6 +1585,7 @@ function collectOrderPhotoIds(db){
   return [...ids];
 }
 async function loadOrderPhotos(orderId){
+  await BillCloud.restorePhotos(orderId);
   const db=DB[orderId];
   if(!db) return;
   const arr=collectOrderPhotoIds(db).filter(id=>!(id in THUMB_CACHE));
@@ -1573,6 +1612,7 @@ async function loadOrderPhotos(orderId){
   }));
 }
 async function loadOrderFullPhotos(orderId){
+  await BillCloud.restorePhotos(orderId);
   const db=ensureDb(orderId);
   const ids=collectOrderPhotoIds(db);
   await Promise.all(ids.map(id=>ensurePhotoLoaded(id)));
@@ -1948,10 +1988,13 @@ async function loadState(){
   allIds.forEach((id,i)=>{if(results[i]) DB[id]=results[i];});
   await migrateInlinePhotos();
 }
-async function saveState(){
-  await REMOTE.set(ORDERS_KEY,EXTRA);
-  await REMOTE.set(TYPES_KEY,CUSTOM_TYPES);
-  await Promise.all(Object.entries(DB).map(([id,data])=>REMOTE.set(orderKey(id),data)));
+async function saveState(id=selId){
+  const types=id==='@types';
+  if(!types&&(!id||!DB[id]))return;
+  if(await LOCAL.set(types?TYPES_KEY:orderKey(id),types?CUSTOM_TYPES:DB[id])) BillCloud.changed(id);
+
+
+
 }
 function collectDetailPhotos(db){
   const photos=[];
@@ -2002,6 +2045,7 @@ async function createBillOrder(fields){
   EXTRA.shift();delete DB[id];throw Error('未能保存新订单。请检查浏览器的本地存储权限和剩余空间。')
  }
  if(!await LOCAL.set(orderKey(id),db))storageError()
+ else BillCloud.changed(id)
  await selectOrder(id)
 }
 async function submitBillOrder(form){
@@ -2034,9 +2078,11 @@ function renderHeader(){
  </nav>
  ${onList?'':`<label class="bill-pick"><span>订单</span><select aria-label="选择订单" class="sel" id="billOrder" onchange="selectOrder(this.value)">${allOrders().map(x=>`<option value="${esc(x.i)}" ${x.i===order?.i?'selected':''}>${esc(x.i)}　${esc(x.name||x.p)}${x.spec?' · '+esc(x.spec):''}</option>`).join('')}</select></label>`}
  <div class="actions">
+ <button class="btn" id="bc-open" type="button" onclick="BillCloud.open()">云同步 · 本机</button>
  ${onList?'':`<button class="btn" onclick="v29ExportProjectBackup()">备份本单</button>`}
  <button class="btn" onclick="v29OpenImport()">恢复备份</button>
  <button class="btn primary" type="button" onclick="openBillOrder()">＋ 新建订单</button></div>`
+ BillCloud.display()
 }
 function orderRows(){
  const query=orderQuery.trim().toLowerCase()
@@ -2257,16 +2303,16 @@ function renderDetail(){
     </div>
   `;
 }
-function setRepInfo(id,key,val){ensureDb(id).repInfo[key]=val;saveState();}
+function setRepInfo(id,key,val){ensureDb(id).repInfo[key]=val;saveState(id);}
 function setCheck(id,key,val){
   const db=ensureDb(id);
   db.checks[key]=db.checks[key]===val?null:val;
-  saveState().then(()=>{
+  saveState(id).then(()=>{
     renderDetail();
     if(document.getElementById("checklistModal").classList.contains("show")) openChecklist(id);
   });
 }
-function setCheckNote(id,key,val){ensureDb(id).checkNotes[key]=val;saveState();}
+function setCheckNote(id,key,val){ensureDb(id).checkNotes[key]=val;saveState(id);}
 function openDefectTypeMgr(){
   renderDefectTypeList();
   document.getElementById("new-type-zh").value="";
@@ -2310,7 +2356,7 @@ async function addDefectType(){
     err.textContent="该类型已存在 / This type already exists";err.style.display="block";return;
   }
   CUSTOM_TYPES.push({zh,en});
-  await saveState();
+  await saveState('@types');
   document.getElementById("new-type-zh").value="";
   document.getElementById("new-type-en").value="";
   renderDefectTypeList();
@@ -2318,7 +2364,7 @@ async function addDefectType(){
 async function deleteDefectType(idx){
   if(!confirm(`确认删除 "${CUSTOM_TYPES[idx].zh} / ${CUSTOM_TYPES[idx].en}"？\nDelete this defect type?`)) return;
   CUSTOM_TYPES.splice(idx,1);
-  await saveState();
+  await saveState('@types');
   renderDefectTypeList();
 }
 function openLB(src){document.getElementById("lbImg").src=src;document.getElementById("lightbox").classList.add("show");}
@@ -2407,7 +2453,7 @@ document.getElementById("fileInput").addEventListener("change",async e=>{
       });
     });
   }
-  await saveState();
+  await saveState(upload.id);
   e.target.value="";
   if(billPage==="report"&&selId===upload.id&&upload.type==="batchDefect"&&db.defects[0]) openDefectModal(upload.id,db.defects[0].id);
   render();
@@ -2415,7 +2461,7 @@ document.getElementById("fileInput").addEventListener("change",async e=>{
 function deleteDefect(orderId,defectId){
   const db=ensureDb(orderId);
   db.defects=db.defects.filter(d=>d.id!==defectId);
-  saveState().then(renderDetail);
+  saveState(orderId).then(renderDetail);
 }
 function toggleAllDefects(orderId,checked){
   document.querySelectorAll(`.defect-select-${orderId}`).forEach(el=>{el.checked=checked;});
@@ -2427,7 +2473,7 @@ async function deleteSelectedDefects(orderId){
   const db=ensureDb(orderId);
   const set=new Set(selected);
   db.defects=db.defects.filter(d=>!set.has(d.id));
-  await saveState();
+  await saveState(orderId);
   renderDetail();
 }
 function toggleAllDetailPhotos(orderId,category,checked){
@@ -2440,13 +2486,13 @@ async function deleteSelectedDetailPhotos(orderId,category){
   const db=ensureDb(orderId);
   const set=new Set(selected);
   db.detailPhotos=(db.detailPhotos||[]).filter((_,idx)=>!set.has(idx));
-  await saveState();
+  await saveState(orderId);
   renderDetail();
 }
 async function deleteDetailPhoto(orderId,index){
   const db=ensureDb(orderId);
   db.detailPhotos=(db.detailPhotos||[]).filter((_,idx)=>idx!==index);
-  await saveState();
+  await saveState(orderId);
   renderDetail();
 }
 function getDefect(orderId,defectId){
@@ -2541,10 +2587,10 @@ async function saveCurrentDefect(){
   }
   const url=buildAnnotatedDataUrl(defect,annotator.image);
   if(url&&(defect.annotations||[]).length){
-    if(defect.annotatedPhotoId){PHOTO_CACHE[defect.annotatedPhotoId]=url;await LOCAL.set(photoKey(defect.annotatedPhotoId),url);const thumb=await makeThumb(url);THUMB_CACHE[defect.annotatedPhotoId]=thumb;await LOCAL.set(thumbKey(defect.annotatedPhotoId),thumb);}
-    else defect.annotatedPhotoId=await savePhoto(url);
+    defect.annotatedPhotoId=await savePhoto(url);
+
   }else defect.annotatedPhotoId=null;
-  await saveState();
+  await saveState(annotator.orderId);
   return true;
 }
 async function switchDefect(delta){
@@ -2556,7 +2602,7 @@ async function switchDefect(delta){
   annotator.pending=null;
   const next=(idx+delta+defects.length)%defects.length;
   openDefectModal(annotator.orderId,defects[next].id);
-  saveState();
+  saveState(annotator.orderId);
 }
 function renderAnnoList(){
   const defect=getDefect(annotator.orderId,annotator.defectId);
@@ -2623,10 +2669,10 @@ document.getElementById("undoAnnoBtn").addEventListener("click",async()=>{
   defect.annotations.pop();
   const url=buildAnnotatedDataUrl(defect,annotator.image);
   if(url&&defect.annotations.length){
-    if(defect.annotatedPhotoId){PHOTO_CACHE[defect.annotatedPhotoId]=url;await LOCAL.set(photoKey(defect.annotatedPhotoId),url);const thumb=await makeThumb(url);THUMB_CACHE[defect.annotatedPhotoId]=thumb;await LOCAL.set(thumbKey(defect.annotatedPhotoId),thumb);}
-    else defect.annotatedPhotoId=await savePhoto(url);
+    defect.annotatedPhotoId=await savePhoto(url);
+
   }else defect.annotatedPhotoId=null;
-  await saveState();
+  await saveState(annotator.orderId);
   renderAnnoList();drawAnnotator();renderDetail();
 });
 document.getElementById("clearAnnoBtn").addEventListener("click",async()=>{
@@ -2635,7 +2681,7 @@ document.getElementById("clearAnnoBtn").addEventListener("click",async()=>{
   defect.annotations=[];
   annotator.pending=null;
   defect.annotatedPhotoId=null;
-  await saveState();
+  await saveState(annotator.orderId);
   renderAnnoList();drawAnnotator();renderDetail();
 });
 document.getElementById("saveDefectBtn").addEventListener("click",async()=>{
@@ -3155,7 +3201,7 @@ const QuickPick = (() => {
     $('status').textContent=message;
     $('status').classList.toggle('pk-notice',highlight);
     clearTimeout(lastNotice);
-    if(highlight) lastNotice=setTimeout(()=>notice('仅在本页暂存 · 确认后才写入订单，照片留在本机',false),4800);
+    if(highlight) lastNotice=setTimeout(()=>notice('仅在本页暂存 · 确认后才写入订单',false),4800);
   }
   function lock(title,total=1){
     busy=true;
@@ -3729,7 +3775,7 @@ const QuickPick = (() => {
     const summary=catKeys.map(k=>categories[k]+' '+batch.filter(p=>p.cat===k).length).join('　');
     if(!confirm('追加到订单 '+id+'：共 '+batch.length+' 张\n'+summary+
       (rest.length?'\n剩余 '+rest.length+' 张暂留本页，不写入订单。':'')+
-      '\nBILL 订单和照片仅保存到本机浏览器。'+
+      (BillCloud.active()?'\n本批照片将保存到本机并排队同步到私有空间。':'\nBILL 订单和照片仅保存到本机浏览器。')+
       '\n建议完成后导出备份。确认导入？'))return;
     lock('正在保存本批照片',batch.length+1);
     let saved;
@@ -3743,11 +3789,12 @@ const QuickPick = (() => {
       return;
     }finally{unlock();}
     DB[id]=saved;
+    BillCloud.changed(id);
     release(batch);
     drafts.delete(id);
     selId=id;
     billPage='report';
-    const note='订单 '+id+' 已添加 '+batch.length+' 张 · '+'仅存本机，建议导出 BILL 备份';
+    const note='订单 '+id+' 已添加 '+batch.length+' 张 · '+(BillCloud.active()?'已保存到本机，请留意云同步状态':'仅存本机，建议导出 BILL 备份');
     if(rest.length){
       root.classList.remove('pk-expanded');
       s=newBatch(id);
@@ -3769,6 +3816,408 @@ const QuickPick = (() => {
   }
   window.addEventListener('hashchange',()=>{if(root.open&&!busy)hide();});
   return {open,buttonText};
+})();
+
+
+// BILL v39: the only remote resources used here are bill_members,
+// bill_reports and the authenticated bill-inspection-private bucket.
+const BillCloud=(()=>{
+  const project='https://dlaoxlynqbsywgftizro.supabase.co';
+  const bucket='bill-inspection-private', prefix=BILL_SPACE+':cloud-v1:';
+  const sdkUrl='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
+  const $=id=>document.getElementById('bc-'+id);
+  const dialog=$('dialog'), pending=new Set(), issues=new Map(), manifests=new Map();
+  const signed=()=>!!user;
+  let client=null,user=null,enabled=false,working=false,timer,loading,manualBusy=false;
+  let message='本机模式', info='订单和照片仅保存在当前浏览器。',level='';
+  function display(){
+    const button=$('open');
+    if(button){
+      button.textContent=message==='本机模式'?'云同步 · 本机':message;
+      button.dataset.level=level;
+      button.title=info;
+    }
+    $('status').textContent=info;
+    $('status').dataset.level=level;
+    $('identity').textContent=user?'已登录 · '+user.email:'使用已获授权的 Supabase 账号';
+    $('login').hidden=signed();
+    $('controls').hidden=!signed();
+    $('close').disabled=manualBusy;
+    $('submit').disabled=$('sync').disabled=$('logout').disabled=working;
+    $('sync').textContent=working?'正在处理…':enabled?'检查并同步全部':'首次同步';
+    $('issues').replaceChildren();
+    for(const [key,reason] of issues){
+      const row=document.createElement('li');
+      row.textContent=(key==='@types'?'缺陷名称':key)+'：'+reason;
+      if(reason===conflictText){
+        for(const [mode,text] of [['push','采用本机'],['pull','采用云端']]){
+          const btn=document.createElement('button');
+          btn.className='btn';btn.type='button';btn.textContent=text;btn.disabled=working;
+          btn.onclick=()=>resolveConflict(key,mode);
+          row.append(btn);
+        }
+      }
+      $('issues').append(row);
+    }
+  }
+  function status(label,detail,kind=''){
+    message=label;info=detail;level=kind;display();
+  }
+  function open(){display();dialog.showModal();}
+  function errorText(e){
+    if(e?.name==='QuotaExceededError')return '本机空间不足，请备份后腾出空间重试。';
+    if(e?.friendly)return e.message;
+    if(e?.status===401||e?.statusCode==='401')return '登录已失效，请退出并重新登录。';
+    return '未完成云同步。请检查网络、账号授权和数据库配置后重试。';
+  }
+  function failure(msg){return Object.assign(new Error(msg),{friendly:true});}
+  function library(){
+    if(window.supabase?.createClient)return Promise.resolve();
+    if(!loading)loading=new Promise((resolve,reject)=>{
+      const tag=document.createElement('script');
+      tag.src=sdkUrl;
+      tag.integrity='sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
+      tag.crossOrigin='anonymous';
+      tag.onload=()=>resolve();
+      tag.onerror=()=>{loading=null;reject(failure('无法加载同步组件，本机功能可继续使用。'));};
+      document.head.append(tag);
+    });
+    return loading;
+  }
+  async function authorize(c,u){
+    if(!u||!u.id)throw failure('登录失败，请核对邮箱和密码。');
+    const {data,error}=await c.from('bill_members').select('user_id').eq('user_id',u.id).eq('enabled',true).maybeSingle();
+    if(error||!data)throw failure('此账号尚未授权，或尚未执行 BILL 初始化脚本。');
+    const bound=localStorage.getItem(prefix+'owner');
+    if(bound&&bound!==u.id)throw failure('此浏览器的本机数据已关联其他账号。请用原账号或另一个浏览器配置文件登录。');
+  }
+  async function connect(event){
+    if(event)event.preventDefault();
+    if(working||user)return;
+    const key=$('key').value.trim(),email=$('email').value.trim();
+    if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)){
+      $('password').value='';
+      status('本机模式','只接受 sb_publishable_ 开头的发布密钥。请勿输入管理员密钥。','warn');return;
+    }
+    working=true;
+    status('正在连接','正在验证账号和 BILL 访问权限…');
+    let c;
+    try{
+      await library();
+      c=window.supabase.createClient(project,key,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:true,storageKey:'bill-private-v1'}});
+      const {data,error}=await c.auth.signInWithPassword({email,password:$('password').value});
+      if(error)throw failure('登录失败，请核对发布密钥、邮箱、密码和网络。');
+      await authorize(c,data.user);
+      user=data.user;client=c;
+      $('key').value='';
+      status('待同步','验证成功。点击“首次同步”核对本机和云端订单数量，确认后才会传输照片。','warn');
+    }catch(e){
+      if(c)await c.auth.signOut({scope:'local'}).catch(()=>{});
+      status('本机模式',errorText(e),'warn');
+    }finally{$('password').value='';working=false;display();}
+  }
+  async function logout(){
+    if(working||!client)return;
+    if((pending.size||issues.size)&&!confirm('尚有未同步内容，退出后将保留在本机，确定退出？'))return;
+    clearTimeout(timer);enabled=false;
+    const old=client;
+    user=client=null;issues.clear();manifests.clear();pending.clear();
+    status('本机模式','已断开云端，订单和已下载的照片仍保留在本机。');
+    try{await old.auth.signOut({scope:'local'});}catch{}
+  }
+
+  const keyOf=k=>k==='@types'?TYPES_KEY:orderKey(k);
+  const localGet=k=>JSON.parse(localStorage.getItem(BILL_SPACE+':'+k)||'null');
+  const metaKey=k=>prefix+user.id+':'+k;
+  const meta=k=>JSON.parse(localStorage.getItem(metaKey(k))||'null');
+  const record=(k,revision,digest)=>localStorage.setItem(metaKey(k),JSON.stringify({revision,digest}));
+  const validPhoto=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,120}$/.test(id)&&!(id in Object.prototype);
+  function localDocument(k){
+    const data=localGet(keyOf(k));
+    if(k==='@types')return data===null?null:{types:data};
+    const order=allOrders().find(o=>o.i===k);
+    if(!data||!order)return null;
+    return {order,data};
+  }
+  function stable(value){
+    if(Array.isArray(value))return '['+value.map(stable).join(',')+']';
+    if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stable(value[k])).join(',')+'}';
+    return JSON.stringify(value);
+  }
+  async function sha(bytes){
+    const hash=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+  }
+  const digest=doc=>sha(new TextEncoder().encode(stable(doc)));
+  function checkDoc(k,doc){
+    if(k==='@types'){
+      if(!Array.isArray(doc?.types)||doc.types.some(t=>!t||typeof t.zh!=='string'||typeof t.en!=='string'))throw failure('缺陷名称格式不正确。');
+      return;
+    }
+    if(!allowedID(k)||doc?.order?.i!==k||!doc.data?.repInfo||!Array.isArray(doc.data.detailPhotos)||!Array.isArray(doc.data.defects))throw failure('报告格式不正确，请检查备份。');
+    const ids=collectOrderPhotoIds(doc.data);
+    if(ids.some(id=>!validPhoto(id))||doc.data.defects.some(d=>!validPhoto(d.id)))throw failure('照片或缺陷编号不正确。');
+    if(/"data:(image|application)\//i.test(JSON.stringify(doc)))throw failure('订单中仍有内嵌文件，请先备份并重新导入。');
+  }
+  function checkPath(path){
+    if(typeof path!=='string'||path.split('/').length!==2||path.split('/')[0]!==user.id||!/^[a-f0-9]{64}\.(jpg|png|webp)$/.test(path.split('/')[1]))throw failure('私有照片路径不正确。');
+    return path;
+  }
+  function remoteDoc(row){
+    const {doc_id:k,payload}=row;
+    const doc=payload?.doc;
+    checkDoc(k,doc);
+    for(const id of collectOrderPhotoIds(doc.data||{}))checkPath(payload.files?.[id]);
+    return doc;
+  }
+  function cachePaths(k,files){
+    const current=new Map();
+    for(const [id,path] of Object.entries(files||{}))if(validPhoto(id))current.set(id,checkPath(path));
+    manifests.set(k,current);
+  }
+  async function fetchRows(){
+    const rows=new Map();
+    for(let start=0;;start+=50){
+      const {data,error}=await client.from('bill_reports').select('doc_id,revision,payload')
+        .eq('owner_id',user.id).order('doc_id').range(start,start+49);
+      if(error)throw error;
+      for(const row of data){
+        if(row.doc_id!=='@types'&&!allowedID(row.doc_id))throw failure('云端存在不支持的订单号。');
+        rows.set(row.doc_id,row);
+      }
+      if(data.length<50)return rows;
+    }
+  }
+  async function fetchRow(k){
+    const {data,error}=await client.from('bill_reports').select('doc_id,revision,payload')
+      .eq('owner_id',user.id).eq('doc_id',k).maybeSingle();
+    if(error)throw error;
+    return data;
+  }
+  // A revision is acknowledged only after all required object uploads succeed.
+  async function plan(k,row){
+    const local=localDocument(k),base=meta(k);
+    if(local)checkDoc(k,local);
+    const remote=row?remoteDoc(row):null;
+    const hash=local?await digest(local):null, cloudHash=remote?await digest(remote):null;
+    let mode;
+    if(!local&&!remote)mode='empty';
+    else if(!local)mode='pull';
+    else if(!remote)mode=base?'conflict':'push';
+    else if(hash===cloudHash)mode='same';
+    else if(base?.revision===row.revision)mode='push';
+    else if(base?.digest===hash)mode='pull';
+    else mode='conflict';
+    return {k,row,mode,local,remote,hash,cloudHash};
+  }
+  async function readPhoto(id){
+    const url=await v29LoadPhoto(id)||await LOCAL.get(photoKey(id))||PHOTO_CACHE[id];
+    if(!url)throw failure('缺少原照片，请在上传照片的浏览器同步或从备份恢复。');
+    const m=/^data:image\/(jpeg|png|webp);base64,([a-z0-9+/=]+)$/i.exec(url);
+    if(!m)throw failure('仅支持 JPEG、PNG、WebP 照片。');
+    const raw=atob(m[2]);
+    if(raw.length>10485760)throw failure('单张照片超过 10 MB，请压缩后重试。');
+    const bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    return new Blob([bytes],{type:'image/'+m[1].toLowerCase()});
+  }
+  async function download(path){
+    checkPath(path);
+    const result=await client.storage.from(bucket).download(path);
+    if(result.error||!result.data)throw failure('无法下载私有照片，请检查权限或网络。');
+    const blob=result.data;
+    if(!/^image\/(jpeg|png|webp)$/.test(blob.type)||await sha(await blob.arrayBuffer())!==path.split('/')[1].split('.')[0])throw failure('照片完整性检查失败。');
+    return blob;
+  }
+  async function upload(p){
+    const blob=await readPhoto(p);
+    const ext=blob.type==='image/jpeg'?'jpg':blob.type.split('/')[1];
+    const path=user.id+'/'+await sha(await blob.arrayBuffer())+'.'+ext;
+    const {error}=await client.storage.from(bucket).upload(path,blob,{contentType:blob.type,upsert:false});
+    if(error){
+      if(Number(error.statusCode||error.status)!==409&&!/already exists|duplicate/i.test(error.message||''))throw failure('私有照片上传失败，未提交这笔订单。请检查存储空间和权限。');
+      await download(path);
+    }
+    return path;
+  }
+
+  async function push(p){
+    const {k,local,hash,row}=p,files=Object.create(null);
+    const photos=collectOrderPhotoIds(local.data||{});
+    for(let i=0;i<photos.length;i++){
+      const id=photos[i];
+      const exists=row?.payload.files?.[id];
+      if(exists){files[id]=checkPath(exists);continue;}
+      status('正在上传','订单 '+k+' · 私有照片 '+(i+1)+' / '+photos.length);
+      files[id]=await upload(id);
+    }
+    const revision=(row?.revision||0)+1;
+    const body={revision,payload:{doc:local,files},updated_at:new Date().toISOString()};
+    const table=client.from('bill_reports');
+    const mutation=row?table.update(body).eq('owner_id',user.id).eq('doc_id',k).eq('revision',row.revision)
+      :table.insert({...body,owner_id:user.id,doc_id:k});
+    const result=await mutation.select('revision');
+    if(result.error||result.data?.length!==1||result.data[0].revision!==revision)
+      throw failure('写入未确认或其他设备已修改，请检查并同步全部。');
+    cachePaths(k,files);
+    record(k,revision,hash);
+  }
+  async function pull(p){
+    const {k,local,remote,row,cloudHash}=p;
+    if(stable(localDocument(k))!==stable(local))throw failure('本机刚有修改，请重新核对。');
+    if(k==='@types'){
+      if(!await LOCAL.set(TYPES_KEY,remote.types))throw failure('无法保存缺陷名称。');
+      CUSTOM_TYPES=remote.types;
+      refreshDefectTypeSelect();
+    }else{
+      const fresh=!allOrders().some(o=>o.i===k);
+      if(fresh&&allOrders().some(o=>o.i.toLowerCase()===k.toLowerCase()))throw failure('有大小写相近的订单号，请核对。');
+      const extra=fresh?[remote.order,...EXTRA]:EXTRA.map(o=>o.i===k?remote.order:o);
+      if(!await LOCAL.set(orderKey(k),remote.data))throw failure('无法保存本机订单。');
+      if((fresh||extra.some(o=>o.i===k))&&!await LOCAL.set(ORDERS_KEY,extra))throw failure('本机目录保存失败。');
+      EXTRA=extra;DB[k]=remote.data;
+    }
+    cachePaths(k,row.payload.files);
+    record(k,row.revision,cloudHash);
+  }
+  const conflictText='本机与云端版本不同，双方均已保留。请先备份本单，再选择保留的版本。';
+  async function apply(p,manual){
+    const {k,mode,row,hash}=p;
+    if(mode==='empty')return;
+    if(mode==='conflict')throw failure(conflictText);
+    if(mode==='pull'){
+      if(!manual)throw failure('云端已有更新，请点击检查并同步全部。');
+      await pull(p);
+    }
+    if(mode==='same'){
+      cachePaths(k,row.payload.files);
+      record(k,row.revision,hash);
+    }
+    if(mode==='push')await push(p);
+    issues.delete(k);
+  }
+  function report(){
+    if(issues.size)status('待处理 '+issues.size,'未完成的订单保留在本机。核对下方提示后重试，其他订单可继续同步。','warn');
+    else if(pending.size)status('等待上传','已保存到本机，正在排队同步。','warn');
+    else status('云端已同步','已同步至私有空间 · '+new Date().toLocaleTimeString()+'。换设备后点击同步全部获取最新版本。','ok');
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(enabled&&!working&&pending.size)timer=setTimeout(flush,650);
+  }
+  function changed(k){
+    if(!user)return;
+    pending.add(k);
+    if(!enabled)return;
+    if(!working)report();
+    schedule();
+  }
+  async function flush(){
+    if(!enabled||working||!pending.size)return;
+    working=true;
+    try{
+      status('正在同步','正在保存本机修改…');
+      for(const k of [...pending]){
+        pending.delete(k);
+        try{await apply(await plan(k,await fetchRow(k)),false);}
+        catch(e){issues.set(k,errorText(e));}
+      }
+    }finally{working=false;report();schedule();}
+  }
+
+  function dataURL(blob){
+    return new Promise((resolve,reject)=>{
+      const r=new FileReader();
+      r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+  async function restorePhotos(k){
+    if(!enabled||!manifests.has(k))return;
+    const owner=user,paths=manifests.get(k);
+    const queue=collectOrderPhotoIds(DB[k]||{}).filter(id=>paths.has(id));
+    let next=0,failed=0;
+    async function worker(){
+      while(next<queue.length&&user===owner){
+        const id=queue[next++];
+        try{
+          if(await LOCAL.get(photoKey(id)))continue;
+          if(user!==owner)return;
+          const blob=await download(paths.get(id));
+          if(user!==owner||manifests.get(k)!==paths)return;
+          if(!await LOCAL.set(photoKey(id),await dataURL(blob)))failed++;
+        }catch{failed++;}
+      }
+    }
+    await Promise.all([worker(),worker(),worker()]);
+    if(user!==owner)return;
+    if(failed&&!issues.has(k))issues.set(k,failed+' 张私有照片未能下载，请检查网络和空间后再次同步。');
+    if(!working&&failed)report();
+  }
+  async function refreshView(){
+    if(billPage==='report')await selectOrder(selId,false);
+    else render();
+  }
+  async function syncAll(){
+    if(working||!user)return;
+    manualBusy=working=true;clearTimeout(timer);
+    try{
+      await initialLoadPromise;
+      status('正在核对','正在核对云端版本、本机订单及照片清单…');
+      await authorize(client,user);
+      const rows=await fetchRows(),plans=[],problems=new Map();
+      const ids=new Set([...allOrders().map(o=>o.i),...rows.keys(),'@types']);
+      for(const k of ids){
+        try{plans.push(await plan(k,rows.get(k)));}
+        catch(e){problems.set(k,errorText(e));}
+      }
+      const outgoing=plans.filter(p=>p.mode==='push'&&p.k!=='@types');
+      const incoming=plans.filter(p=>p.mode==='pull'&&p.k!=='@types');
+      const total=outgoing.reduce((n,p)=>n+collectOrderPhotoIds(p.local.data).filter(id=>!p.row?.payload?.files?.[id]).length,0);
+      const conflicts=plans.filter(p=>p.mode==='conflict').length;
+      const types=plans.find(p=>p.k==='@types')?.mode;
+      const summary='账号：'+user.email+'\n上传 '+outgoing.length+' 单，待传照片 '+total+' 张；下载 '+incoming.length+' 单。'
+        +(types==='push'?'\n同时上传缺陷名称。':types==='pull'?'\n同时下载缺陷名称。':'')
+        +'\n跳过 '+(conflicts+problems.size)+' 项冲突或异常。照片会在打开对应订单时下载。'
+        +'\n\n确认后，本页接下来的修改将自动上传。建议先备份重要订单。确定同步？';
+      if(!confirm(summary)){
+        status(enabled?'自动同步开启':'待同步',enabled?'已取消本次核对，后续修改仍会自动上传。':'已取消，未开启同步。','warn');return;
+      }
+      localStorage.setItem(prefix+'owner',user.id);
+      enabled=true;pending.clear();issues.clear();
+      for(const [k,v] of problems)issues.set(k,v);
+      for(const p of plans){
+        if(p.mode==='empty')continue;
+        try{await apply(p,true);}catch(e){issues.set(p.k,errorText(e));}
+      }
+      status('正在整理','正在更新订单列表和当前订单的照片…');
+      await refreshView();report();
+    }catch(e){status('同步未完成',errorText(e),'warn');}
+    finally{manualBusy=working=false;display();schedule();}
+  }
+  async function resolveConflict(k,mode){
+    if(working||!enabled)return;
+    manualBusy=working=true;display();
+    try{
+      const p=await plan(k,await fetchRow(k));
+      if(p.mode!=='conflict'||(mode==='pull'&&!p.remote))throw failure('版本已变化或不存在，请重新检查并同步全部。');
+      const label=k==='@types'?'自定义缺陷名称':'订单 '+k;
+      if(!confirm(label+'：'+(mode==='push'?'用本机版本替换云端版本':'用云端版本替换本机版本')+'？另一版本将被覆盖，请确认已备份。'))return;
+      await apply({...p,mode},true);
+      await refreshView();
+    }catch(e){issues.set(k,errorText(e));}
+    finally{manualBusy=working=false;report();schedule();}
+  }
+  $('login').addEventListener('submit',connect);
+  $('sync').onclick=syncAll;
+  $('logout').onclick=logout;
+  $('close').onclick=()=>{if(!manualBusy)dialog.close();};
+  dialog.addEventListener('cancel',e=>{if(manualBusy)e.preventDefault();});
+  dialog.addEventListener('close',()=>{$('password').value='';});
+  window.addEventListener('beforeunload',e=>{
+    if(enabled&&(working||pending.size)){e.preventDefault();e.returnValue='';}
+  });
+  return {display,open,changed,restorePhotos,active:()=>enabled};
 })();
 
 // Render immediately so a slow or unavailable database can never leave a blank screen.
