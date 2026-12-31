@@ -2,9 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BILL · 快速选片与报告生成 · EASTCOAST CONCESSIONS LLC</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'unsafe-inline'; font-src data:; connect-src https://dlaoxlynqbsywgftizro.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -1021,6 +1022,13 @@ button.pk-launch{display:flex;align-items:center;gap:9px;background:#122636;colo
 #bc-dialog h2{font-size:21px;margin:0}
 #bc-identity,#bc-dialog .bc-help{color:#536684;font-size:13px;margin:12px 0;overflow-wrap:anywhere}
 #bc-dialog .bc-help{margin-bottom:0}
+#bc-dialog .bc-hint{font-size:14px;line-height:1.55;color:#526685}
+#bc-dialog #bc-key{-webkit-text-security:disc}
+#bc-dialog summary{color:#21478e;cursor:pointer}
+#bc-dialog .bc-opt{display:flex;gap:8px;align-items:center}
+#bc-dialog .bc-opt input{width:18px;height:18px;accent-color:#214ece}
+#bc-verify input,#bc-uid{display:block;width:100%;font-family:monospace;border:1px solid #bbcbe3;padding:10px;border-radius:7px;margin:6px 0 10px}
+#bc-verify input{font-size:19px;letter-spacing:3px}
 #bc-login{display:grid;gap:12px}
 #bc-login label{font-weight:600;display:grid;gap:4px}
 #bc-login input{width:100%;border:1px solid #bbcbe3;padding:10px;border-radius:7px;font:inherit;font-weight:400;background:white;color:#182945;box-sizing:border-box}
@@ -1161,14 +1169,25 @@ button.pk-launch{display:flex;align-items:center;gap:9px;background:#122636;colo
   <p id="bc-identity"></p>
   <div id="bc-status" role="status"></div>
   <form id="bc-login">
-    <label>项目发布密钥<input type="password" autocomplete="off" id="bc-key" required placeholder="sb_publishable_…（请勿输入管理密钥）"></label>
-    <label>登录邮箱<input type="email" autocomplete="username" id="bc-email" required></label>
-    <label>密码<input type="password" autocomplete="current-password" id="bc-password" required></label>
-    <button type="submit" class="btn primary" id="bc-submit">登录并验证权限</button>
+    <label>连接当前项目<input type="file" accept=".html,.htm" id="bc-config"></label>
+    <span class="bc-hint" id="bc-sourcehint">选择原来的「拖车验货_v38_快速选片.html」，只在本机读取发布密钥，不会上传文件。</span>
+    <details id="bc-manual"><summary>也可以手动填写发布密钥</summary>
+      <input type="text" aria-label="项目发布密钥" autocomplete="off" spellcheck="false" id="bc-key" placeholder="sb_publishable_…">
+    </details>
+    <label>本人邮箱<input type="email" autocomplete="email" id="bc-email" required placeholder="接收免密登录邮件"></label>
+    <label class="bc-opt"><input type="checkbox" id="bc-remember">在这台个人电脑上保持登录</label>
+    <button type="submit" class="btn primary" id="bc-submit">发送免密登录邮件</button>
+    <span class="bc-hint">首次验证后会建立账号。请用同一个浏览器打开邮件中的链接；若邮件提供数字验证码，可直接在下方输入。</span>
   </form>
+  <form id="bc-verify" hidden>
+    <label>邮箱验证码<input id="bc-code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required></label>
+    <button type="submit" id="bc-ok" class="btn">验证并登录</button>
+    <button type="button" id="bc-reset" class="btn">取消本次验证</button>
+  </form>
+  <div id="bc-enroll" hidden><label>待授权的用户 UID<input id="bc-uid" readonly onclick="this.select()"></label><p class="bc-hint">将 UID 填入本机配置助手。在项目后台执行一次脚本，然后返回这里重新检查。</p></div>
   <div id="bc-controls" hidden><button class="btn primary" id="bc-sync" type="button">首次同步</button> <button class="btn" id="bc-logout" type="button">退出账号</button></div>
   <ul id="bc-issues"></ul>
-  <p class="bc-help">确认同步后，本页的修改会自动上传。换电脑后，登录同一账号并点击同步，打开订单即可下载私有照片。<br>刷新后需重新登录，退出后本机副本仍会保留。请只在个人设备上使用，并定期备份。</p>
+  <p class="bc-help">确认同步后，本页的修改会自动上传。换电脑后，登录同一账号并点击同步，打开订单即可下载私有照片。<br>验证期间本浏览器会暂存连接信息。退出后本机订单和照片仍会保留，请只在个人设备上使用。</p>
 </dialog>
 <dialog id="pick" aria-labelledby="pk-title">
   <div class="pk-shell">
@@ -3840,11 +3859,15 @@ const BillCloud=(()=>{
     $('status').textContent=info;
     $('status').dataset.level=level;
     $('identity').textContent=user?'已登录 · '+user.email:'使用已获授权的 Supabase 账号';
-    $('login').hidden=signed();
+    $('login').hidden=signed()||!!request;
+    $('verify').hidden=signed()||!request;
+    $('config').disabled=$('ok').disabled=$('reset').disabled=working;
+    $('enroll').hidden=!user||!unverified;
+    $('uid').value=user&&unverified?user.id:'';
     $('controls').hidden=!signed();
     $('close').disabled=manualBusy;
     $('submit').disabled=$('sync').disabled=$('logout').disabled=working;
-    $('sync').textContent=working?'正在处理…':enabled?'检查并同步全部':'首次同步';
+    $('sync').textContent=working?'正在处理…':unverified?'重新检查权限':enabled?'检查并同步全部':'首次同步';
     $('issues').replaceChildren();
     for(const [key,reason] of issues){
       const row=document.createElement('li');
@@ -3891,39 +3914,158 @@ const BillCloud=(()=>{
     const bound=localStorage.getItem(prefix+'owner');
     if(bound&&bound!==u.id)throw failure('此浏览器的本机数据已关联其他账号。请用原账号或另一个浏览器配置文件登录。');
   }
-  async function connect(event){
-    if(event)event.preventDefault();
-    if(working||user)return;
-    const key=$('key').value.trim(),email=$('email').value.trim();
-    if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)){
-      $('password').value='';
-      status('本机模式','只接受 sb_publishable_ 开头的发布密钥。请勿输入管理员密钥。','warn');return;
-    }
-    working=true;
-    status('正在连接','正在验证账号和 BILL 访问权限…');
-    let c;
+  const redirect='https://alan-personal-site.sorendanny915.workers.dev/bill/';
+  const pendingKey=prefix+'mail-request',keepKey=prefix+'remembered',sessionKey='bill-private-v40';
+  const validKey=k=>typeof k==='string'&&/^sb_publishable_[a-zA-Z0-9_-]{18,120}$/.test(k);
+  let request=null,mailClient=null,sourceKey='',unverified=false;
+  function create(key,remember,callback=false){
+    return window.supabase.createClient(project,key,{auth:{
+      flowType:'implicit',persistSession:remember,autoRefreshToken:true,
+      detectSessionInUrl:callback,storageKey:sessionKey
+    }});
+  }
+  function forgetRequest(){
+    localStorage.removeItem(pendingKey);request=null;
+    $('code').value='';
+  }
+  function forgetSession(){
+    localStorage.removeItem(keepKey);
+    localStorage.removeItem(sessionKey);
+    localStorage.removeItem(sessionKey+'-user');
+  }
+  async function readFile(){
+    const input=$('config'),file=input.files[0];if(!file)return;
+    sourceKey='';$('key').value='';
+    working=true;display();
+    try{
+      if(file.size>400000)throw failure('请选择原始 v38 HTML 文件。');
+      const text=(await file.text()).trim().replace(/\r\n?/g,'\n');
+      const hash=await sha(new TextEncoder().encode(text));
+      const key=text.match(/publishableKey:"([^"]+)"/)?.[1];
+      if(hash!=='d5e367475ce97b619ec2434f7d34070360741d56973793b43e66075c27f12510'||!validKey(key))
+        throw failure('文件不匹配，请选择安东尼原始 v38 文件。');
+      sourceKey=key;
+      $('sourcehint').textContent='已识别安东尼项目。无需再填写发布密钥。';
+      status('本机模式','请填写本人邮箱并发送免密登录邮件。');
+    }catch(e){input.value='';$('sourcehint').textContent='未读取连接资料。';status('本机模式',errorText(e),'warn');}
+    finally{working=false;display();}
+  }
+  function clearForm(){
+    sourceKey='';
+    $('config').value=$('key').value=$('code').value='';
+    $('sourcehint').textContent='选择原来的 v38 文件，或手动填写项目发布密钥。';
+  }
+  async function sendMail(event){
+    event.preventDefault();
+    if(working||user||request)return;
+    const key=$('key').value.trim()||sourceKey,email=$('email').value.trim().toLowerCase();
+    if(!validKey(key))return status('本机模式','请选择原始 v38 文件，或填写 sb_publishable_ 开头的发布密钥。','warn');
+    const remember=$('remember').checked;
+    working=true;status('正在连接','正在发送登录邮件…');
     try{
       await library();
-      c=window.supabase.createClient(project,key,{auth:{persistSession:false,detectSessionInUrl:false,autoRefreshToken:true,storageKey:'bill-private-v1'}});
-      const {data,error}=await c.auth.signInWithPassword({email,password:$('password').value});
-      if(error)throw failure('登录失败，请核对发布密钥、邮箱、密码和网络。');
-      await authorize(c,data.user);
-      user=data.user;client=c;
-      $('key').value='';
-      status('待同步','验证成功。点击“首次同步”核对本机和云端订单数量，确认后才会传输照片。','warn');
+      const p={key,email,remember,until:Date.now()+3600000};
+      localStorage.setItem(pendingKey,JSON.stringify(p));
+      mailClient=create(key,remember);
+      const {error}=await mailClient.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:redirect}});
+      if(error)throw failure(error.status===429?'发送过于频繁，请稍后再试。':'邮件未发出。请使用项目团队成员邮箱，并确认项目已启用邮件登录。');
+      request=p;
+      clearForm();
+      status('待验证','请用当前浏览器打开最新邮件中的登录链接。如邮件只有验证码，请在下方输入。','warn');
+    }catch(e){try{forgetRequest();}catch{}status('本机模式',errorText(e),'warn');}
+    finally{working=false;display();}
+  }
+  async function verifyAccess(){
+    try{
+      await authorize(client,user);
+      unverified=false;
+      status('待同步','本人邮箱已验证。点击“首次同步”核对本机和云端订单，确认后才会传输照片。','warn');
     }catch(e){
-      if(c)await c.auth.signOut({scope:'local'}).catch(()=>{});
+      unverified=true;
+      status('待授权',errorText(e)+' 完成授权后点“重新检查权限”。','warn');
+    }
+  }
+  async function finish(c,p){
+    const {data,error}=await c.auth.getUser();
+    const u=data?.user;
+    if(error||!u||!u.email_confirmed_at||!u.email||u.email.toLowerCase()!==p.email)
+      throw failure('登录已过期或验证邮箱不匹配，请重新发送邮件。');
+    const bound=localStorage.getItem(prefix+'owner');
+    if(bound&&bound!==u.id)throw failure('本机数据已关联其他账号。请改用原账号，或换一个独立浏览器配置文件。');
+    if(p.remember)localStorage.setItem(keepKey,JSON.stringify({key:p.key,email:p.email,remember:true}));
+    else forgetSession();
+    forgetRequest();clearForm();
+    user=u;client=c;mailClient=null;
+    await verifyAccess();
+  }
+  async function verifyCode(event){
+    event.preventDefault();
+    if(working||user||!request)return;
+    const token=$('code').value.trim();
+    $('code').value='';
+    if(!/^\d{6,10}$/.test(token))return status('待验证','请输入邮件中的数字验证码。','warn');
+    working=true;status('正在连接','正在验证本人邮箱…');
+    try{
+      await library();
+      const c=mailClient||(mailClient=create(request.key,request.remember));
+      const {error}=await c.auth.verifyOtp({email:request.email,token,type:'email'});
+      if(error)throw failure('验证码无效或已过期，请使用最新邮件中的数字，或取消后重新发送。');
+      await finish(c,request);
+    }catch(e){status('待验证',errorText(e),'warn');}
+    finally{working=false;display();}
+  }
+  function stripCallback(){
+    window.history.replaceState(null,'',window.location.pathname+window.location.search);
+  }
+  async function resume(){
+    const callback=/^#(?:access_token|error|error_code|error_description)=/.test(window.location.hash);
+    let saved,c;
+    try{
+      const p=JSON.parse(localStorage.getItem(pendingKey)||'null');
+      if(p&&validKey(p.key)&&p.until>Date.now())request=p;
+      else if(p)forgetRequest();
+      saved=JSON.parse(localStorage.getItem(keepKey)||'null');
+      if(callback){
+        if(!request||window.location.origin+window.location.pathname!==redirect){
+          stripCallback();
+          throw failure('请在发起登录的同一浏览器中打开最新邮件链接，或重新发送。');
+        }
+        if(/^#error/.test(window.location.hash)){
+          stripCallback();throw failure('邮件链接已失效，请取消后重新发送。');
+        }
+      }else if(request){
+        $('email').value=request.email;
+        status('待验证','请在此浏览器中打开收到的链接，或输入邮件中的验证码。','warn');
+        return;
+      }else if(!saved||!validKey(saved.key)||saved.remember!==true)return;
+      working=true;
+      status('正在连接','正在核对邮箱和本机订单归属…');
+      await library();
+      const profile=callback?request:saved;
+      c=create(profile.key,!!profile.remember,callback);
+      const {data,error}=await c.auth.getSession();
+      if(callback)stripCallback();
+      if(error||!data.session)throw failure('登录已过期，请重新发送邮件。');
+      await finish(c,profile);
+      if(callback&&!dialog.open)open();
+    }catch(e){
+      if(callback&&/^#(?:access_token|error)/.test(window.location.hash))stripCallback();
+      if(c&&!user)try{await c.auth.signOut({scope:'local'});}catch{}
+      if(!callback&&saved&&e.friendly)try{forgetSession();}catch{}
       status('本机模式',errorText(e),'warn');
-    }finally{$('password').value='';working=false;display();}
+      if(callback&&!dialog.open)open();
+    }finally{working=false;display();}
   }
   async function logout(){
     if(working||!client)return;
     if((pending.size||issues.size)&&!confirm('尚有未同步内容，退出后将保留在本机，确定退出？'))return;
     clearTimeout(timer);enabled=false;
     const old=client;
-    user=client=null;issues.clear();manifests.clear();pending.clear();
+    user=client=null;unverified=false;issues.clear();manifests.clear();pending.clear();
     status('本机模式','已断开云端，订单和已下载的照片仍保留在本机。');
     try{await old.auth.signOut({scope:'local'});}catch{}
+    try{forgetSession();forgetRequest();}catch{}
+    clearForm();$('email').value='';
   }
 
   const keyOf=k=>k==='@types'?TYPES_KEY:orderKey(k);
@@ -4208,16 +4350,27 @@ const BillCloud=(()=>{
     }catch(e){issues.set(k,errorText(e));}
     finally{manualBusy=working=false;report();schedule();}
   }
-  $('login').addEventListener('submit',connect);
-  $('sync').onclick=syncAll;
+  $('login').addEventListener('submit',sendMail);
+  $('verify').addEventListener('submit',verifyCode);
+  $('config').onchange=readFile;
+  $('sync').onclick=async()=>{
+    if(!unverified)return syncAll();
+    working=true;display();
+    try{await verifyAccess();}finally{working=false;display();}
+  };
+  $('reset').onclick=()=>{
+    if(working)return;
+    forgetRequest();mailClient=null;
+    status('本机模式','已取消本次验证，请重新选择连接资料。');
+  };
   $('logout').onclick=logout;
   $('close').onclick=()=>{if(!manualBusy)dialog.close();};
   dialog.addEventListener('cancel',e=>{if(manualBusy)e.preventDefault();});
-  dialog.addEventListener('close',()=>{$('password').value='';});
+  dialog.addEventListener('close',()=>{$('code').value='';});
   window.addEventListener('beforeunload',e=>{
     if(enabled&&(working||pending.size)){e.preventDefault();e.returnValue='';}
   });
-  return {display,open,changed,restorePhotos,active:()=>enabled};
+  return {display,open,changed,restorePhotos,resume,active:()=>enabled};
 })();
 
 // Render immediately so a slow or unavailable database can never leave a blank screen.
@@ -4248,6 +4401,7 @@ const initialLoadPromise=(async function init(){
   }
   await billRoute();
 })();
+void BillCloud.resume();
 </script>
 </body>
 </html>
